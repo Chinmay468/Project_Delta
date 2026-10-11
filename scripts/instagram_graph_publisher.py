@@ -243,9 +243,22 @@ def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, ca
     with open(video_path, "rb") as vf:
         video_bytes = vf.read()
 
-    upload_resp = requests.post(upload_uri, headers=upload_headers, data=video_bytes, timeout=300)
-    if upload_resp.status_code not in (200, 201):
-        raise RuntimeError(f"Binary transfer failed ({upload_resp.status_code}): {upload_resp.text}")
+    upload_resp = None
+    for attempt in range(1, 4):
+        try:
+            upload_resp = requests.post(upload_uri, headers=upload_headers, data=video_bytes, timeout=180)
+            if upload_resp.status_code in (200, 201):
+                break
+            log(f"[WARN] Upload attempt {attempt} returned {upload_resp.status_code}: {upload_resp.text}")
+            time.sleep(3 * attempt)
+        except Exception as net_err:
+            log(f"[WARN] Upload attempt {attempt} network exception: {net_err}")
+            if attempt == 3:
+                raise net_err
+            time.sleep(3 * attempt)
+
+    if not upload_resp or upload_resp.status_code not in (200, 201):
+        raise RuntimeError(f"Binary transfer failed ({upload_resp.status_code if upload_resp else 'None'}): {upload_resp.text if upload_resp else 'No response'}")
 
     log("[GRAPH API] Binary upload accepted by Meta servers! Transcoding in progress...")
 

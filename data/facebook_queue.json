@@ -1,0 +1,107 @@
+{
+  "platform": "Facebook Page",
+  "page_name": "Sitcom Vault",
+  "page_id": "1304317289439428",
+  "total_items": 8,
+  "posted_items": 4,
+  "pending_items": 4,
+  "posting_time": "14:00 IST (08:30 UTC)",
+  "queue": [
+    {
+      "queue_index": 1,
+      "title": "[Part 1] Sheldon gives Amy his most precious gift .😂",
+      "facebook_video_id": "1781514786259301",
+      "facebook_url": "https://www.facebook.com/reel/1781514786259301",
+      "facebook_posted_at": "2026-10-06T01:22:41",
+      "status": "posted"
+    },
+    {
+      "queue_index": 2,
+      "title": "[Part 2] Sheldon gives Amy his most precious gift .😂",
+      "facebook_video_id": "4739154796356093",
+      "facebook_url": "https://www.facebook.com/reel/4739154796356093",
+      "facebook_posted_at": "2026-10-06T21:56:08",
+      "status": "posted"
+    },
+    {
+      "queue_index": 3,
+      "title": "[Part 1] Sheldon stands up for Amy.🤣",
+      "facebook_video_id": "1645170737621701",
+      "facebook_url": "https://www.facebook.com/reel/1645170737621701",
+      "facebook_posted_at": "2026-10-07T14:17:29",
+      "status": "posted"
+    },
+    {
+      "queue_index": 4,
+      "title": "[Part 2] Sheldon stands up for Amy.🤣",
+      "facebook_video_id": "1436542755240459",
+      "facebook_url": "https://www.facebook.com/reel/1436542755240459",
+      "facebook_posted_at": "2026-10-10T14:12:57",
+      "status": "posted"
+    },
+    {
+      "queue_index": 5,
+      "id": "fb_reel_05_hand_holding",
+      "show": "The Big Bang Theory",
+      "local_path": "D:/Projects/movie-shorts-pipeline/movie-shorts-pipeline/media_output/facebook_samples/fb_reel_05_sheldon_hand_holding_22s.mp4",
+      "file_name": "fb_reel_05_sheldon_hand_holding_22s.mp4",
+      "title": "Sheldon refuses to hold Amy's hand 💀",
+      "caption": "Sheldon thinks holding hands in the theater is 'preposterous' and unsanitary 😂 Amy just wants a little romance!\n\nWho do you agree with here: Sheldon or Amy? 👇\n\n#TheBigBangTheory #SheldonCooper #AmyFarrahFowler #SitcomVault #FunnyMoments",
+      "scheduled_for": "2026-10-11 14:00",
+      "facebook_scheduled_for": "2026-10-11 14:00",
+      "status": "approved_for_publishing",
+      "facebook_status": "pending",
+      "facebook_video_id": null,
+      "facebook_url": null,
+      "duration": 22.5
+    },
+    {
+      "queue_index": 6,
+      "id": "fb_reel_06_penny_secret",
+      "show": "The Big Bang Theory",
+      "local_path": "D:/Projects/movie-shorts-pipeline/movie-shorts-pipeline/media_output/facebook_samples/fb_reel_06_penny_secret_21s.mp4",
+      "file_name": "fb_reel_06_penny_secret_21s.mp4",
+      "title": "Amy drops a bombshell on Sheldon 😳",
+      "caption": "Penny wants to break up with Leonard?! Amy reveals the secret and Sheldon's reaction is pure comedy 💀\n\nDid Penny and Leonard belong together? Drop your take 👇\n\n#TheBigBangTheory #SheldonCooper #LeonardHofstadter #SitcomVault #Sitcoms",
+      "scheduled_for": "2026-10-12 14:00",
+      "facebook_scheduled_for": "2026-10-12 14:00",
+      "status": "approved_for_publishing",
+      "facebook_status": "pending",
+      "facebook_video_id": null,
+      "facebook_url": null,
+      "duration": 21.5
+    },
+    {
+      "queue_index": 7,
+      "id": "fb_reel_07_sheldon_nightmare",
+      "show": "The Big Bang Theory",
+      "local_path": "D:/Projects/movie-shorts-pipeline/movie-shorts-pipeline/media_output/facebook_samples/fb_reel_07_sheldon_nightmare_10s.mp4",
+      "file_name": "fb_reel_07_sheldon_nightmare_10s.mp4",
+      "title": "Leonard's worst nightmare comes true 😭",
+      "caption": "Sheldon waking Leonard up in the dead of night: 'Are you sleeping? I was, now I am having a nightmare!' 💀\n\nLiving with Sheldon Cooper would break any normal human being 😂 Agree or disagree? 👇\n\n#TheBigBangTheory #LeonardHofstadter #SheldonCooper #SitcomVault #Comedy",
+      "scheduled_for": "2026-10-13 14:00",
+      "facebook_scheduled_for": "2026-10-13 14:00",
+      "status": "approved_for_publishing",
+      "facebook_status": "pending",
+      "facebook_video_id": null,
+      "facebook_url": null,
+      "duration": 10.0
+    },
+    {
+      "queue_index": 8,
+      "id": "fb_reel_08_penny_bedroom",
+      "show": "The Big Bang Theory",
+      "local_path": "D:/Projects/movie-shorts-pipeline/movie-shorts-pipeline/media_output/facebook_samples/fb_reel_08_penny_bedroom_22s.mp4",
+      "file_name": "fb_reel_08_penny_bedroom_22s.mp4",
+      "title": "Sheldon sneaks into Penny's bedroom at night 💀",
+      "caption": "Sheldon standing in the pitch black in Penny's bedroom: 'Go home crazy man!' 😭\n\nWould you have screamed or laughed? Drop your reaction 👇\n\n#TheBigBangTheory #PennyHofstadter #SheldonCooper #SitcomVault #Reels",
+      "scheduled_for": "2026-10-14 14:00",
+      "facebook_scheduled_for": "2026-10-14 14:00",
+      "status": "approved_for_publishing",
+      "facebook_status": "pending",
+      "facebook_video_id": null,
+      "facebook_url": null,
+      "duration": 22.5
+    }
+  ]
+}

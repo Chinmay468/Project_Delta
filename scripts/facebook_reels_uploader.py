@@ -232,7 +232,7 @@ def _fallback_upload_video(page_id: str, access_token: str, video_path: Path, ca
     }
 
 
-def post_facebook_reel(target_index: int = None) -> bool:
+def post_facebook_reel(queue_path: Path = None, target_index: int = None) -> bool:
     """Loads queue, finds the target clip, and uploads it to Facebook Page."""
     page_id, access_token = get_credentials()
     if not access_token:
@@ -248,11 +248,27 @@ def post_facebook_reel(target_index: int = None) -> bool:
         print(f"[FB AUTH ERROR] {e}")
         return False
 
-    if not QUEUE_FILE.exists():
-        print(f"[FB ERROR] Queue file not found: {QUEUE_FILE}")
+    # Determine target queue file
+    if queue_path:
+        target_queue_file = Path(queue_path)
+    else:
+        fb_q = DATA_DIR / "facebook_queue.json"
+        if fb_q.exists():
+            try:
+                with open(fb_q, "r", encoding="utf-8") as f:
+                    fb_data = json.load(f)
+                has_pending = any(it.get("status") != "posted" and not it.get("facebook_video_id") for it in fb_data.get("queue", []))
+                target_queue_file = fb_q if has_pending else QUEUE_FILE
+            except Exception:
+                target_queue_file = QUEUE_FILE
+        else:
+            target_queue_file = QUEUE_FILE
+
+    if not target_queue_file.exists():
+        print(f"[FB ERROR] Queue file not found: {target_queue_file}")
         return False
 
-    with open(QUEUE_FILE, "r", encoding="utf-8") as f:
+    with open(target_queue_file, "r", encoding="utf-8") as f:
         queue_data = json.load(f)
 
     items = queue_data.get("queue", [])
@@ -261,14 +277,14 @@ def post_facebook_reel(target_index: int = None) -> bool:
     if target_index is not None:
         matched = [it for it in items if it.get("queue_index") == target_index]
         if not matched:
-            print(f"[FB ERROR] Queue item #{target_index} not found!")
+            print(f"[FB ERROR] Queue item #{target_index} not found in {target_queue_file.name}!")
             return False
         target_item = matched[0]
     else:
         # Pick the next item that hasn't been posted to Facebook yet
-        pending_fb = [it for it in items if not it.get("facebook_video_id") and it.get("status") != "missing_file"]
+        pending_fb = [it for it in items if not it.get("facebook_video_id") and it.get("status") not in ["missing_file", "posted"]]
         if not pending_fb:
-            print("[FB QUEUE] No pending videos left for Facebook!")
+            print(f"[FB QUEUE] No pending videos left for Facebook in {target_queue_file.name}!")
             return False
         target_item = pending_fb[0]
 
@@ -277,10 +293,15 @@ def post_facebook_reel(target_index: int = None) -> bool:
         print(f"[FB ERROR] Video file not found for item #{target_item.get('queue_index')}: {target_item.get('title')}")
         return False
 
-    caption = target_item.get("caption", target_item.get("title", ""))
+    caption = target_item.get("facebook_caption") or target_item.get("caption", target_item.get("title", ""))
+    # Clean out any Instagram-specific artifacts
+    for ig_tag in ["@sitcomvaultdaily", "#reelsinstagram", "#explorepage"]:
+        caption = caption.replace(ig_tag, "")
+    caption = caption.replace("Double-tap", "Like & Share")
     # Ensure Facebook hashtag
     if "#sitcomvault" not in caption.lower():
-        caption += "\n\n#SitcomVault #Sitcoms #FunnyMoments"
+        caption += "\n\n#SitcomVault #TheBigBangTheory #Sitcoms #FunnyMoments"
+    caption = caption.strip()
 
     try:
         result = upload_reel_to_facebook_page(
@@ -294,12 +315,17 @@ def post_facebook_reel(target_index: int = None) -> bool:
         target_item["facebook_video_id"] = result["video_id"]
         target_item["facebook_url"] = result["url"]
         target_item["facebook_posted_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        target_item["facebook_status"] = "posted"
+        if target_queue_file.name == "facebook_queue.json":
+            target_item["status"] = "posted"
+            queue_data["posted_items"] = sum(1 for it in queue_data.get("queue", []) if it.get("status") == "posted" or it.get("facebook_video_id"))
+            queue_data["pending_items"] = sum(1 for it in queue_data.get("queue", []) if it.get("status") != "posted" and not it.get("facebook_video_id"))
 
         # Save back to queue
-        with open(QUEUE_FILE, "w", encoding="utf-8") as f:
+        with open(target_queue_file, "w", encoding="utf-8") as f:
             json.dump(queue_data, f, indent=2, ensure_ascii=False)
 
-        print(f"[FB QUEUE] Saved Facebook upload details for Reel #{target_item.get('queue_index')} to queue!")
+        print(f"[FB QUEUE] Saved Facebook upload details for Reel #{target_item.get('queue_index')} to {target_queue_file.name}!")
 
         # Send Telegram notification ping
         try:
@@ -337,6 +363,7 @@ def main():
     parser = argparse.ArgumentParser(description="Facebook Reels & Video Uploader for Facebook Pages")
     parser.add_argument("--post-index", type=int, help="Post a specific queue index to Facebook (e.g. 5)")
     parser.add_argument("--post-next", action="store_true", help="Post the next pending reel to Facebook")
+    parser.add_argument("--queue", type=str, default=None, help="Path to queue JSON file (default: auto-detects facebook_queue.json or instagram_queue.json)")
     parser.add_argument("--status", action="store_true", help="Verify Page Access Token and connection to Facebook Page")
 
     args = parser.parse_args()
@@ -364,12 +391,14 @@ def main():
             sys.exit(1)
         return
 
+    queue_path = Path(args.queue) if args.queue else None
+
     if args.post_index is not None:
-        success = post_facebook_reel(target_index=args.post_index)
+        success = post_facebook_reel(queue_path=queue_path, target_index=args.post_index)
         sys.exit(0 if success else 1)
 
     if args.post_next:
-        success = post_facebook_reel()
+        success = post_facebook_reel(queue_path=queue_path)
         sys.exit(0 if success else 1)
 
     parser.print_help()

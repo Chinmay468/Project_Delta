@@ -70,3 +70,14 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Pipeline temporary, log, and output directories
+media_output/
+media_downloads/
+tmp/
+logs/
+scratch/
+.pytest_cache/
+*.bak
+
+

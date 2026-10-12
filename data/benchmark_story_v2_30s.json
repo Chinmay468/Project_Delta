@@ -1,0 +1,327 @@
+{
+  "title": "The Rising Scarf - 30s Benchmark v2.1",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "theme_key": "warm_ochre_violet",
+  "scenes": [
+    {
+      "scene_id": "scene_00_hook",
+      "background": "riverside_path",
+      "duration": 2.0,
+      "character": {
+        "enabled": true,
+        "pose": "curled_up",
+        "expression": "sad",
+        "facing": "right",
+        "scale": 2.30,
+        "start_pos": [540, 1340],
+        "velocity": 0.0,
+        "idle_enabled": true,
+        "has_scarf": true
+      },
+      "inner_voice": {
+        "enabled": true,
+        "pose": "looming",
+        "facing": "right",
+        "scale": 1.55,
+        "pos": [490, 880],
+        "glow_intensity": 1.40,
+        "glow_pulse": true
+      },
+      "caption": {
+        "text": "I almost gave up right here.",
+        "fade_in_start": 0.05,
+        "fade_in_end": 0.35,
+        "fade_out_start": 1.65,
+        "fade_out_end": 1.95,
+        "y_pos": 1560
+      },
+      "badge": {
+        "week_num": 0,
+        "progress_bar_percent": 0.0,
+        "position": "top_left"
+      },
+      "camera": {
+        "zoom_start": 1.05,
+        "zoom_end": 1.10,
+        "pan_start": [0.0, 0.0],
+        "pan_end": [0.0, -8.0],
+        "easing": "cubic_in_out"
+      },
+      "effects": {
+        "particles": "river_mist",
+        "particle_count": 28,
+        "lighting_shift": null,
+        "vignette_intensity": 0.45,
+        "transition_in": "none",
+        "transition_out": "flash"
+      }
+    },
+    {
+      "scene_id": "scene_01_desk",
+      "background": "desk_window",
+      "duration": 4.5,
+      "character": {
+        "enabled": true,
+        "pose": "sitting",
+        "expression": "tired",
+        "facing": "right",
+        "scale": 2.05,
+        "start_pos": [520, 1420],
+        "velocity": 0.0,
+        "idle_enabled": true,
+        "has_scarf": true
+      },
+      "inner_voice": {
+        "enabled": true,
+        "pose": "looming",
+        "facing": "left",
+        "scale": 1.20,
+        "pos": [260, 820],
+        "glow_intensity": 1.15,
+        "glow_pulse": true
+      },
+      "caption": {
+        "text": "I started alone in the dark.",
+        "fade_in_start": 0.45,
+        "fade_in_end": 0.95,
+        "fade_out_start": 3.75,
+        "fade_out_end": 4.25,
+        "y_pos": 1580
+      },
+      "badge": {
+        "week_num": 1,
+        "progress_bar_percent": 0.02,
+        "position": "top_left"
+      },
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.06,
+        "pan_start": [0.0, 0.0],
+        "pan_end": [0.0, -12.0],
+        "easing": "cubic_in_out"
+      },
+      "effects": {
+        "particles": "dust",
+        "particle_count": 28,
+        "lighting_shift": null,
+        "vignette_intensity": 0.40,
+        "transition_in": "flash",
+        "transition_out": "flash"
+      }
+    },
+    {
+      "scene_id": "scene_02_rooftop",
+      "background": "rooftop_dusk",
+      "duration": 5.0,
+      "character": {
+        "enabled": true,
+        "pose": "walking",
+        "expression": "neutral",
+        "facing": "right",
+        "scale": 1.70,
+        "start_pos": [190, 1360],
+        "end_pos": [680, 1360],
+        "velocity": 0.75,
+        "idle_enabled": true,
+        "has_scarf": true
+      },
+      "inner_voice": {
+        "enabled": true,
+        "pose": "whispering",
+        "facing": "right",
+        "scale": 1.05,
+        "pos": [110, 1060],
+        "glow_intensity": 1.08,
+        "glow_pulse": true
+      },
+      "caption": {
+        "text": "I carried doubt with every step.",
+        "fade_in_start": 0.50,
+        "fade_in_end": 1.05,
+        "fade_out_start": 4.15,
+        "fade_out_end": 4.75,
+        "y_pos": 1580
+      },
+      "badge": {
+        "week_num": 6,
+        "progress_bar_percent": 0.12,
+        "position": "top_left"
+      },
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.05,
+        "pan_start": [-18.0, 0.0],
+        "pan_end": [18.0, 0.0],
+        "easing": "cubic_in_out"
+      },
+      "effects": {
+        "particles": "night_mist",
+        "particle_count": 32,
+        "lighting_shift": null,
+        "vignette_intensity": 0.42,
+        "transition_in": "flash",
+        "transition_out": "flash"
+      }
+    },
+    {
+      "scene_id": "scene_03_riverside",
+      "background": "riverside_path",
+      "duration": 7.0,
+      "character": {
+        "enabled": true,
+        "pose": "standing_up",
+        "expression": "sad",
+        "facing": "right",
+        "scale": 1.70,
+        "start_pos": [520, 1340],
+        "velocity": 0.0,
+        "idle_enabled": true,
+        "has_scarf": true
+      },
+      "inner_voice": {
+        "enabled": true,
+        "pose": "looming",
+        "facing": "right",
+        "scale": 1.55,
+        "pos": [450, 900],
+        "glow_intensity": 1.35,
+        "glow_pulse": true
+      },
+      "caption": {
+        "text": "Until I chose to stand.",
+        "fade_in_start": 3.40,
+        "fade_in_end": 4.00,
+        "fade_out_start": 6.20,
+        "fade_out_end": 6.80,
+        "y_pos": 1580
+      },
+      "badge": {
+        "week_num": 18,
+        "progress_bar_percent": 0.35,
+        "position": "top_left"
+      },
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.08,
+        "pan_start": [0.0, 0.0],
+        "pan_end": [0.0, -16.0],
+        "easing": "cubic_in_out"
+      },
+      "effects": {
+        "particles": "river_mist",
+        "particle_count": 36,
+        "lighting_shift": null,
+        "vignette_intensity": 0.45,
+        "transition_in": "flash",
+        "transition_out": "flash"
+      }
+    },
+    {
+      "scene_id": "scene_04_workshop",
+      "background": "workshop_studio",
+      "duration": 5.0,
+      "character": {
+        "enabled": true,
+        "pose": "working_at_bench",
+        "expression": "determined",
+        "facing": "right",
+        "scale": 1.70,
+        "start_pos": [540, 1400],
+        "velocity": 0.0,
+        "idle_enabled": true,
+        "has_scarf": true
+      },
+      "inner_voice": {
+        "enabled": true,
+        "pose": "hovering",
+        "facing": "left",
+        "scale": 0.45,
+        "pos": [890, 720],
+        "glow_intensity": 0.85,
+        "glow_pulse": true
+      },
+      "caption": {
+        "text": "I forged my strength in silence.",
+        "fade_in_start": 0.50,
+        "fade_in_end": 1.05,
+        "fade_out_start": 4.15,
+        "fade_out_end": 4.75,
+        "y_pos": 1580
+      },
+      "badge": {
+        "week_num": 32,
+        "progress_bar_percent": 0.62,
+        "position": "top_left"
+      },
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.06,
+        "pan_start": [0.0, 0.0],
+        "pan_end": [0.0, -10.0],
+        "easing": "cubic_in_out"
+      },
+      "effects": {
+        "particles": "sparks",
+        "particle_count": 22,
+        "lighting_shift": null,
+        "vignette_intensity": 0.38,
+        "transition_in": "flash",
+        "transition_out": "flash"
+      }
+    },
+    {
+      "scene_id": "scene_05_sunrise",
+      "background": "hill_sunrise",
+      "duration": 6.5,
+      "character": {
+        "enabled": true,
+        "pose": "raising_arms",
+        "expression": "determined",
+        "facing": "right",
+        "scale": 1.72,
+        "start_pos": [540, 1340],
+        "velocity": 0.0,
+        "idle_enabled": true,
+        "has_scarf": true
+      },
+      "inner_voice": {
+        "enabled": true,
+        "pose": "hovering",
+        "facing": "right",
+        "scale": 0.50,
+        "pos": [380, 1080],
+        "glow_intensity": 0.70,
+        "glow_pulse": false
+      },
+      "caption": {
+        "text": "I survived to see the light.",
+        "fade_in_start": 0.60,
+        "fade_in_end": 1.25,
+        "fade_out_start": 5.20,
+        "fade_out_end": 6.20,
+        "y_pos": 1580
+      },
+      "badge": {
+        "week_num": 52,
+        "progress_bar_percent": 1.00,
+        "position": "top_left"
+      },
+      "camera": {
+        "zoom_start": 1.00,
+        "zoom_end": 1.09,
+        "pan_start": [0.0, 10.0],
+        "pan_end": [0.0, -15.0],
+        "easing": "cubic_in_out"
+      },
+      "effects": {
+        "particles": null,
+        "lighting_shift": "real_golden_dawn",
+        "vignette_intensity": 0.20,
+        "transition_in": "flash",
+        "transition_out": "none"
+      }
+    }
+  ]
+}

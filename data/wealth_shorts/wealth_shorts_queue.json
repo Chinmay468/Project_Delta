@@ -235,11 +235,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_09_Become_1%_Better_🔥_49F276NRpsc.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_09_Become_1%_Better_🔥_49F276NRpsc.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:39",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_09_Become_1%_Better_🔥_49F276NRpsc.mp4"
+      "filename": "asset_vault_09_Become_1%_Better_🔥_49F276NRpsc.mp4",
+      "youtube_id": "nlNrOUsQLtw",
+      "youtube_url": "https://www.youtube.com/shorts/nlNrOUsQLtw",
+      "published_at": "2026-10-12T22:16:23.833131"
     },
     {
       "index": 10,
@@ -1012,6 +1015,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 34,
-  "posted_items": 7
+  "pending_items": 32,
+  "posted_items": 9
 }

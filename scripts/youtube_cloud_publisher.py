@@ -69,6 +69,7 @@ def get_credentials(cfg):
     token_json_str = os.environ.get(cfg["token_env"])
     if token_json_str:
         log(f"Loading credentials from environment secret {cfg['token_env']}...")
+        token_json_str = token_json_str.strip().lstrip("\ufeff")
         token_info = json.loads(token_json_str)
         creds = Credentials.from_authorized_user_info(token_info)
     elif cfg["local_token"].exists():

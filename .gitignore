@@ -58,6 +58,7 @@ assets/posters/*
 *.mkv
 *.avi
 *.mov
+cloud_upload_4parts/
 *.wav
 *.mp3
 *.aac

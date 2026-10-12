@@ -124,6 +124,24 @@ def resolve_video_path(item: dict) -> Path:
         except Exception:
             pass
 
+    # Download from MEGA cloud if specified on the item
+    mega_folder = item.get("mega_folder")
+    if mega_folder:
+        download_dir = Path("media_downloads")
+        download_dir.mkdir(parents=True, exist_ok=True)
+        try:
+            import subprocess
+            print(f"[MEGA] Downloading from {mega_folder}...")
+            subprocess.run(["mega-get", mega_folder, str(download_dir)], capture_output=True, text=True, timeout=300)
+            cand = download_dir / filename
+            if cand.exists() and cand.is_file():
+                return cand
+            matches = list(download_dir.rglob(filename))
+            if matches:
+                return matches[0]
+        except Exception as e:
+            print(f"[MEGA] Notice: {e}")
+
     return None
 
 

@@ -133,6 +133,8 @@ def download_from_mega(mega_folder: str, filename: str, download_dir: Path, item
             return lp
 
     local_dirs = [
+        REPO_ROOT / "media_output" / "v2_samples",
+        REPO_ROOT / "media_output",
         Path(r"D:\Media\shorts\diepvo8265_reels"),
         Path(r"D:\Media\shorts\optimized"),
         Path(r"D:\Media\shorts")

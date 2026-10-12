@@ -103,6 +103,8 @@ def resolve_video_path(item: dict) -> Path:
         Path("downloads"),
         Path("media"),
         Path("data"),
+        REPO_ROOT / "media_output" / "v2_samples",
+        REPO_ROOT / "media_output",
         REPO_ROOT / "media_downloads",
         REPO_ROOT / "downloads",
         MEDIA_BASE / "diepvo8265_reels",
@@ -232,7 +234,7 @@ def _fallback_upload_video(page_id: str, access_token: str, video_path: Path, ca
     }
 
 
-def post_facebook_reel(queue_path: Path = None, target_index: int = None) -> bool:
+def post_facebook_reel(queue_path: Path = None, target_index: int = None, dry_run: bool = False) -> bool:
     """Loads queue, finds the target clip, and uploads it to Facebook Page."""
     page_id, access_token = get_credentials()
     if not access_token:
@@ -303,6 +305,21 @@ def post_facebook_reel(queue_path: Path = None, target_index: int = None) -> boo
         caption += "\n\n#SitcomVault #TheBigBangTheory #Sitcoms #FunnyMoments"
     caption = caption.strip()
 
+    if dry_run:
+        print("============================================================")
+        print("             FACEBOOK UPLOAD SIMULATION (DRY RUN)")
+        print("============================================================")
+        print(f"  Target Reel:    #{target_item.get('queue_index')} - {target_item.get('title')}")
+        print(f"  Video File:     {video_path} ({video_path.stat().st_size / (1024*1024):.2f} MB)")
+        print(f"  Target Page:    {page_info.get('name')} (ID: {page_id})")
+        print("  Caption Preview:")
+        for line in caption.splitlines():
+            print(f"    {line}")
+        print("============================================================")
+        print("  [DRY RUN SUCCESS] All checks passed. Ready to upload to Facebook! ✅")
+        print("============================================================")
+        return True
+
     try:
         result = upload_reel_to_facebook_page(
             page_id=page_id,
@@ -363,6 +380,7 @@ def main():
     parser = argparse.ArgumentParser(description="Facebook Reels & Video Uploader for Facebook Pages")
     parser.add_argument("--post-index", type=int, help="Post a specific queue index to Facebook (e.g. 5)")
     parser.add_argument("--post-next", action="store_true", help="Post the next pending reel to Facebook")
+    parser.add_argument("--dry-run", action="store_true", help="Simulate upload without publishing or modifying queue")
     parser.add_argument("--queue", type=str, default=None, help="Path to queue JSON file (default: auto-detects facebook_queue.json or instagram_queue.json)")
     parser.add_argument("--status", action="store_true", help="Verify Page Access Token and connection to Facebook Page")
 
@@ -392,6 +410,10 @@ def main():
         return
 
     queue_path = Path(args.queue) if args.queue else None
+
+    if args.dry_run:
+        success = post_facebook_reel(queue_path=queue_path, target_index=args.post_index, dry_run=True)
+        sys.exit(0 if success else 1)
 
     if args.post_index is not None:
         success = post_facebook_reel(queue_path=queue_path, target_index=args.post_index)

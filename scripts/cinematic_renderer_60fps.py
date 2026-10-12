@@ -41,6 +41,7 @@ from scripts.minimalist_shorts_engine.backgrounds import apply_vignette
 from scripts.minimalist_shorts_engine.scene_schema import StoryDefinition, SceneDefinition
 
 DEFAULT_FPS = 60
+_STATIC_BG_CACHE: Dict[str, Image.Image] = {}
 
 
 # =====================================================================
@@ -53,18 +54,15 @@ def create_gradient_canvas(
     width: int,
     height: int
 ) -> Image.Image:
-    """Creates a smooth vertical gradient canvas of arbitrary resolution."""
-    img = Image.new("RGBA", (width, height))
-    lines = []
-    for y in range(height):
-        t = y / float(max(1, height - 1))
-        r = int(top_color[0] + (bottom_color[0] - top_color[0]) * t)
-        g = int(top_color[1] + (bottom_color[1] - top_color[1]) * t)
-        b = int(top_color[2] + (bottom_color[2] - top_color[2]) * t)
-        lines.append((r, g, b, 255))
-    data = [c for c in lines for _ in range(width)]
-    img.putdata(data)
-    return img
+    """Creates a smooth vertical gradient canvas using vectorized numpy operations."""
+    top = np.array(top_color[:3], dtype=np.float32)
+    bot = np.array(bottom_color[:3], dtype=np.float32)
+    t = np.linspace(0.0, 1.0, height)[:, None, None]
+    col = (top + (bot - top) * t).astype(np.uint8)
+    img_arr = np.repeat(col, width, axis=1)
+    rgba = np.dstack([img_arr, np.full((height, width), 255, dtype=np.uint8)])
+    return Image.fromarray(rgba, "RGBA")
+
 
 
 def render_native_desk_window(width: int, height: int, floor_y: int) -> Image.Image:
@@ -320,21 +318,29 @@ def get_procedural_background(
     height: int,
     floor_y: int
 ) -> Image.Image:
-    """Dispatches background generation with native coordinates and safe fallbacks."""
+    """Dispatches background generation with native coordinates, cache, and safe fallbacks."""
+    key = f"{bg_name}_{width}x{height}_{floor_y}"
+    if key in _STATIC_BG_CACHE:
+        return _STATIC_BG_CACHE[key].copy()
+
     name = (bg_name or "").lower()
     if "desk" in name or "window" in name:
-        return render_native_desk_window(width, height, floor_y)
+        bg = render_native_desk_window(width, height, floor_y)
     elif "river" in name or "water" in name:
-        return render_native_riverside_path(width, height, floor_y)
+        bg = render_native_riverside_path(width, height, floor_y)
     elif "workshop" in name or "studio" in name:
-        return render_native_workshop_studio(width, height, floor_y)
+        bg = render_native_workshop_studio(width, height, floor_y)
     elif "trail" in name or "ascent" in name or "mountain_trail" in name:
-        return render_native_mountain_trail(width, height, floor_y)
+        bg = render_native_mountain_trail(width, height, floor_y)
     elif "summit" in name or "breakthrough" in name:
-        return render_native_mountain_summit(width, height, floor_y)
+        bg = render_native_mountain_summit(width, height, floor_y)
     else:
         # Fallback to study desk
-        return render_native_desk_window(width, height, floor_y)
+        bg = render_native_desk_window(width, height, floor_y)
+
+    _STATIC_BG_CACHE[key] = bg
+    return bg.copy()
+
 
 
 # =====================================================================
@@ -391,19 +397,39 @@ def render_scene_frame(
 
     # 3. Dynamic Atmospheric Particles
     fx = scene.effects
-    particle_type = fx.particles if fx else "dust"
-    particle_count = fx.particle_count if fx else 20
-    if particle_count > 0:
-        p_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-        p_draw = ImageDraw.Draw(p_layer)
+    particle_type = (fx.particles if fx and fx.particles else "dust").lower()
+    particle_count = max(110, fx.particle_count if (fx and fx.particle_count) else 120)
+
+    p_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    p_draw = ImageDraw.Draw(p_layer)
+
+    if "rain" in particle_type:
         for p_idx in range(particle_count):
-            # Deterministic pseudo-random seed per particle index
-            seed_x = ((p_idx * 179 + int(t_global * 45)) % width)
-            seed_y = ((p_idx * 283 + int(t_global * 30 * math.sin(p_idx))) % height)
-            p_sz = 2 + (p_idx % 3)
-            p_alpha = int(40 + 35 * math.sin(t_global * 2.0 + p_idx))
-            p_draw.ellipse([seed_x, seed_y, seed_x + p_sz, seed_y + p_sz], fill=(240, 230, 210, p_alpha))
-        canvas = Image.alpha_composite(canvas, p_layer)
+            rx = (p_idx * 179.0 + t_global * 480.0) % width
+            ry = (p_idx * 283.0 + t_global * 1600.0) % height
+            rlen = 24.0 + (p_idx % 20)
+            alpha = int(100 + 40 * math.sin(t_global * 2.0 + p_idx))
+            p_draw.line([(rx, ry), (rx + rlen * 0.35, ry + rlen)], fill=(185, 210, 240, alpha), width=2)
+    elif "snow" in particle_type or "blizzard" in particle_type:
+        for p_idx in range(particle_count):
+            sx = (p_idx * 179.0 + t_global * 1400.0) % width
+            sy = (p_idx * 283.0 + t_global * 480.0) % height
+            slen = 20.0 + (p_idx % 25)
+            alpha = int(120 + 50 * math.sin(t_global * 2.0 + p_idx))
+            p_draw.line([(sx, sy), (sx + slen, sy + slen * 0.25)], fill=(235, 245, 255, alpha), width=2)
+    else:
+        # Cinematic ambient dust motes and atmospheric light streaks
+        for p_idx in range(particle_count):
+            speed_x = 70.0 + (p_idx % 6) * 35.0
+            speed_y = 120.0 + (p_idx % 8) * 45.0
+            px = (p_idx * 179.0 + t_global * speed_x) % width
+            py = (p_idx * 283.0 + t_global * speed_y) % height
+            length = 6 + (p_idx % 10)
+            alpha = int(95 + 45 * math.sin(t_global * 3.0 + p_idx))
+            p_draw.line([(px, py), (px + length * 0.3, py + length)], fill=(225, 235, 250, alpha), width=2)
+            p_draw.ellipse([px - 1, py - 1, px + 2, py + 2], fill=(245, 240, 220, alpha))
+
+    canvas = Image.alpha_composite(canvas, p_layer)
 
     # 4. Inner Voice Shadow / Cloud (if enabled)
     iv = scene.inner_voice
@@ -431,6 +457,8 @@ def render_scene_frame(
 
         # Micro-motion: breathing bob (continuous cycle)
         breath_bob = math.sin(t_global * 2.0 * math.pi * 0.45) * 2.5
+        blink = (t_global % 3.4 < 0.12)
+        flutter_phase = t_global * 6.0
 
         # Action parameters & walk frame
         walk_frame = 0
@@ -441,8 +469,8 @@ def render_scene_frame(
             # Rhythmic strike cycle
             action_param = math.sin(t_local * 2.0 * math.pi * 1.2)
         elif "writ" in pose:
-            # Subtle hand flutter
-            action_param = math.sin(t_local * 2.0 * math.pi * 2.0)
+            # Continuous handwriting cycle
+            action_param = (t_local * 2.5) % 1.0
 
         # Position
         start_x, start_y = char_cfg.start_pos if char_cfg.start_pos else [int(width * 0.5), floor_y]
@@ -470,6 +498,8 @@ def render_scene_frame(
             velocity=char_cfg.velocity,
             scale=base_scale,
             has_scarf=char_cfg.has_scarf,
+            blink=blink,
+            flutter_phase=flutter_phase,
             action_param=action_param
         )
 
@@ -740,15 +770,17 @@ def render_storyboard_to_video(
             t_global += scene.duration
 
         process.stdin.close()
-        process.wait()
+        stdout_bytes, stderr_bytes = process.communicate()
+
 
     except Exception as e:
         process.kill()
         raise RuntimeError(f"Rendering failed at frame {frame_idx}: {str(e)}")
 
     if process.returncode != 0:
-        err_msg = process.stderr.read().decode("utf-8", errors="replace")
+        err_msg = stderr_bytes.decode("utf-8", errors="replace") if stderr_bytes else "Unknown error"
         raise RuntimeError(f"FFmpeg render pipeline failed (code {process.returncode}):\n{err_msg}")
+
 
     elapsed = time.time() - start_wall_time
     file_size_mb = output_mp4_path.stat().st_size / (1024 * 1024)

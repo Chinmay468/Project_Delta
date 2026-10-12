@@ -115,7 +115,7 @@ jobs:
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions Bot"
-          git add data/instagram_queue.json
+          git add data/instagram_queue.json data/facebook_queue.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: record posted reel in queue [skip ci]" && git push)
 
       - name: Clean up temporary media

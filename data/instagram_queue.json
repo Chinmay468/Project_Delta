@@ -1,8 +1,8 @@
 {
   "channel": "@sitcomvaultdaily",
   "total_items": 17,
-  "pending_items": 7,
-  "posted_items": 10,
+  "pending_items": 6,
+  "posted_items": 11,
   "last_updated": "Pilot batch updated with v2 approval",
   "queue": [
     {
@@ -105,7 +105,10 @@
       "format_version": "old",
       "facebook_video_id": "4659112161011291",
       "facebook_url": "https://www.facebook.com/reel/4659112161011291",
-      "facebook_posted_at": "2026-10-12T14:21:12"
+      "facebook_posted_at": "2026-10-12T14:21:12",
+      "youtube_id": "6Y4cFhSN1BQ",
+      "youtube_url": "https://www.youtube.com/shorts/6Y4cFhSN1BQ",
+      "published_at": "2026-10-12T22:32:05.522853"
     },
     {
       "queue_index": 5,

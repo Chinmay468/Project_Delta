@@ -17,11 +17,23 @@ import io
 
 from .config import FORMATS
 
-PIXABAY_KEY = os.getenv("PIXABAY_API_KEY", "57851698-1b67f44be85a16f61cba3fe5e")
+try:
+    from dotenv import dotenv_values
+    _env_path = Path(__file__).resolve().parent.parent.parent / "config" / ".env"
+    if _env_path.exists():
+        _env = dotenv_values(str(_env_path))
+        PIXABAY_KEY = os.getenv("PIXABAY_API_KEY") or _env.get("PIXABAY_API_KEY", "")
+    else:
+        PIXABAY_KEY = os.getenv("PIXABAY_API_KEY", "")
+except Exception:
+    PIXABAY_KEY = os.getenv("PIXABAY_API_KEY", "")
 
 
 def _fetch_pixabay_stickman(action_text: str, width: int, height: int) -> Image.Image:
     """Fetches a relevant stick figure illustration from Pixabay and composites onto paper canvas."""
+    if not PIXABAY_KEY:
+        return None
+
     headers = {"User-Agent": "Mozilla/5.0"}
     
     # Extract keywords

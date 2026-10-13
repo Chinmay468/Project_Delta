@@ -1,9 +1,9 @@
 name: Daily YouTube Just Nature Scheduler
 
+# SCHEDULE DISABLED: All postings paused per user request
 on:
-  schedule:
-    # 13:00 UTC is 18:30 IST (6:30 PM IST) -- Golden peak hour for nature/travel shorts
-    - cron: '0 13 * * *'
+  # schedule:
+  #   - cron: '0 13 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

@@ -363,6 +363,10 @@ def main():
         q_data = json.load(f)
 
     queue = q_data.get("queue", [])
+    if q_data.get("paused") or q_data.get("posting_disabled"):
+        log(f"[PAUSED] All postings for {cfg['name']} ({cfg['handle']}) are STOPPED per configuration.")
+        return
+
     if args.channel == "sitcom_vault":
         pending = [q for q in queue if not q.get("youtube_id") and not q.get("published_at")]
     else:

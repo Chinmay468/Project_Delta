@@ -55,6 +55,9 @@ def get_service():
     return build("youtube", "v3", credentials=creds)
 
 def main():
+    print("[PAUSED] All uploads and postings for Just Nature are STOPPED per user request.")
+    return
+
     if not QUEUE_FILE.exists():
         print(f"[ERROR] Queue file not found: {QUEUE_FILE}")
         sys.exit(1)

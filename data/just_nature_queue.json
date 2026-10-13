@@ -4,6 +4,9 @@
   "total_items": 60,
   "posted_items": 7,
   "pending_items": 43,
+  "status": "paused",
+  "paused": true,
+  "posting_disabled": true,
   "queue": [
     {
       "index": 1,

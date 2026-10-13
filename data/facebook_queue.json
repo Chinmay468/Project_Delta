@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 12,
-  "posted_items": 4,
-  "pending_items": 8,
+  "posted_items": 5,
+  "pending_items": 7,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -49,12 +49,13 @@
       "caption": "Howard really convinced himself he's the heartthrob of the physics department 💀 Bernadette was not having it for a single second!\n\nWho had the best roasts in the entire show: Bernadette or Penny? Drop your vote 👇\n\n#TheBigBangTheory #HowardWolowitz #BernadetteRostenkowski #SitcomVault #Sitcoms #Comedy",
       "scheduled_for": "2026-10-13 14:00",
       "facebook_scheduled_for": "2026-10-13 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1123660120114315",
+      "facebook_url": "https://www.facebook.com/reel/1123660120114315",
       "duration": 22.8,
-      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g"
+      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g",
+      "facebook_posted_at": "2026-10-13T14:22:07"
     },
     {
       "queue_index": 6,

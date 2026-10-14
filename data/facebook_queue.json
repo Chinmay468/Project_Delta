@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 12,
-  "posted_items": 5,
-  "pending_items": 7,
+  "posted_items": 6,
+  "pending_items": 6,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -67,12 +67,13 @@
       "caption": "\"Leave Leonard in the woods like a wounded brown bear?!\" 😭 Sheldon's idea of emotional support and career counseling is absolutely unhinged 💀\n\nWould you ever trust career advice from Sheldon Cooper? Let's settle this in the comments 👇\n\n#TheBigBangTheory #SheldonCooper #LeonardHofstadter #SitcomVault #FunnyMoments #Sitcoms",
       "scheduled_for": "2026-10-14 14:00",
       "facebook_scheduled_for": "2026-10-14 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1100138526098708",
+      "facebook_url": "https://www.facebook.com/reel/1100138526098708",
       "duration": 19.5,
-      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g"
+      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g",
+      "facebook_posted_at": "2026-10-14T14:28:56"
     },
     {
       "queue_index": 7,

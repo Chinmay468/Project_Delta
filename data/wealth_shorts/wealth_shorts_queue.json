@@ -316,11 +316,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_12_It’s_Time_to_Reset_Your_Life_🔥_o47pvs98I0I.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_12_It’s_Time_to_Reset_Your_Life_🔥_o47pvs98I0I.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:40",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_12_It’s_Time_to_Reset_Your_Life_🔥_o47pvs98I0I.mp4"
+      "filename": "asset_vault_12_It’s_Time_to_Reset_Your_Life_🔥_o47pvs98I0I.mp4",
+      "youtube_id": "GiqAI_qB9qo",
+      "youtube_url": "https://www.youtube.com/shorts/GiqAI_qB9qo",
+      "published_at": "2026-10-15T14:27:24.139845"
     },
     {
       "index": 13,
@@ -1021,6 +1024,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 30,
-  "posted_items": 11
+  "pending_items": 29,
+  "posted_items": 12
 }

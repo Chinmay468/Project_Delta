@@ -1,8 +1,8 @@
 {
   "channel": "@sitcomvaultdaily",
   "total_items": 17,
-  "pending_items": 3,
-  "posted_items": 14,
+  "pending_items": 2,
+  "posted_items": 15,
   "last_updated": "Pilot batch updated with v2 approval",
   "queue": [
     {
@@ -360,12 +360,12 @@
       "file_name": "reel_15_sheldon_surprise_visit_19s.mp4",
       "title": "[Part 2/4] Sheldon's traumatic surprise visit 😳",
       "caption": "Sheldon wanted to surprise his mother, but he was the one who got traumatized for life 😭\n\nDid you feel bad for Sheldon or Mary Cooper here? 👇\n\n#TheBigBangTheory #SheldonCooper #MaryCooper #SitcomReels",
-      "status": "approved_for_publishing",
+      "status": "posted",
       "scheduled_for": "2026-10-16 19:30",
-      "instagram_media_id": null,
-      "instagram_code": null,
-      "instagram_url": null,
-      "posted_at": null,
+      "instagram_media_id": "18156496480516716",
+      "instagram_code": "Dejv_ivEY0I",
+      "instagram_url": "https://www.instagram.com/reel/Dejv_ivEY0I/",
+      "posted_at": "2026-10-16T14:29:56.812196",
       "facebook_scheduled_for": "2026-10-20 19:30",
       "facebook_status": "pending",
       "youtube_title": "Sheldon's traumatic surprise visit 😳",

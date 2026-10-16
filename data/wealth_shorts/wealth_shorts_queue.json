@@ -343,11 +343,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_13_Fear_Is_the_Price_of_Growth_⚡️_YqrY1Ywp6YQ.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_13_Fear_Is_the_Price_of_Growth_⚡️_YqrY1Ywp6YQ.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:40",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_13_Fear_Is_the_Price_of_Growth_⚡️_YqrY1Ywp6YQ.mp4"
+      "filename": "asset_vault_13_Fear_Is_the_Price_of_Growth_⚡️_YqrY1Ywp6YQ.mp4",
+      "youtube_id": "YNfNMPqC3yo",
+      "youtube_url": "https://www.youtube.com/shorts/YNfNMPqC3yo",
+      "published_at": "2026-10-16T14:25:43.328603"
     },
     {
       "index": 14,
@@ -1024,6 +1027,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 29,
-  "posted_items": 12
+  "pending_items": 28,
+  "posted_items": 13
 }

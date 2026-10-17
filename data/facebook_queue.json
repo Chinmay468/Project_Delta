@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 12,
-  "posted_items": 8,
-  "pending_items": 4,
+  "posted_items": 9,
+  "pending_items": 3,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -121,12 +121,13 @@
       "caption": "Sheldon thinks 'the gift of knowledge' is plenty until he sees Howard with pie and flowers 💀\n\nWould you have handed over your gifts to Sheldon? 👇\n\n#TheBigBangTheory #SheldonCooper #HowardWolowitz #SitcomVault #FunnyMoments #Sitcoms",
       "scheduled_for": "2026-10-17 14:00",
       "facebook_scheduled_for": "2026-10-17 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1422764486703605",
+      "facebook_url": "https://www.facebook.com/reel/1422764486703605",
       "duration": 24.5,
-      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g"
+      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g",
+      "facebook_posted_at": "2026-10-17T14:21:57"
     },
     {
       "queue_index": 10,

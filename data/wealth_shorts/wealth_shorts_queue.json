@@ -370,11 +370,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_14_Master_What_You_Can_Control_💥_HgwBnMfCpuk.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_14_Master_What_You_Can_Control_💥_HgwBnMfCpuk.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:41",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_14_Master_What_You_Can_Control_💥_HgwBnMfCpuk.mp4"
+      "filename": "asset_vault_14_Master_What_You_Can_Control_💥_HgwBnMfCpuk.mp4",
+      "youtube_id": "xd0Y1yy4gso",
+      "youtube_url": "https://www.youtube.com/shorts/xd0Y1yy4gso",
+      "published_at": "2026-10-17T14:18:02.109517"
     },
     {
       "index": 15,
@@ -1027,6 +1030,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 28,
-  "posted_items": 13
+  "pending_items": 27,
+  "posted_items": 14
 }

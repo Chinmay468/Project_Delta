@@ -444,7 +444,8 @@
       "status": "approved_for_publishing",
       "scheduled_for": "2026-10-19 19:30",
       "duration": 21.5,
-      "format_version": "v2_4part"
+      "format_version": "v2_4part",
+      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ"
     },
     {
       "queue_index": 19,
@@ -457,7 +458,8 @@
       "status": "approved_for_publishing",
       "scheduled_for": "2026-10-20 19:30",
       "duration": 27.0,
-      "format_version": "v2_4part"
+      "format_version": "v2_4part",
+      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ"
     },
     {
       "queue_index": 20,
@@ -470,7 +472,8 @@
       "status": "approved_for_publishing",
       "scheduled_for": "2026-10-21 19:30",
       "duration": 20.0,
-      "format_version": "v2_4part"
+      "format_version": "v2_4part",
+      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ"
     },
     {
       "queue_index": 21,
@@ -483,7 +486,8 @@
       "status": "approved_for_publishing",
       "scheduled_for": "2026-10-22 19:30",
       "duration": 15.2,
-      "format_version": "v2_4part"
+      "format_version": "v2_4part",
+      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ"
     }
   ]
 }

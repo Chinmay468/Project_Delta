@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 16,
-  "posted_items": 10,
-  "pending_items": 6,
+  "posted_items": 11,
+  "pending_items": 5,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -157,12 +157,13 @@
       "caption": "Sheldon insists on giving that 'good time Charlie the heave-ho' 😭\n\nDoes Sheldon have any right to interfere in his mom's dating life? 👇\n\n#TheBigBangTheory #SheldonCooper #MaryCooper #SitcomVault #FunnyMoments #Sitcoms",
       "scheduled_for": "2026-10-19 14:00",
       "facebook_scheduled_for": "2026-10-19 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1093149610370613",
+      "facebook_url": "https://www.facebook.com/reel/1093149610370613",
       "duration": 20.0,
-      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g"
+      "mega_folder": "https://mega.nz/folder/78wDCJDD#5WBG6rFX6T5E9eSRT1oJ3g",
+      "facebook_posted_at": "2026-10-19T15:36:55"
     },
     {
       "queue_index": 12,

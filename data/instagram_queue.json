@@ -1,8 +1,8 @@
 {
   "channel": "@sitcomvaultdaily",
   "total_items": 21,
-  "pending_items": 3,
-  "posted_items": 18,
+  "pending_items": 2,
+  "posted_items": 19,
   "last_updated": "Pilot batch updated with v2 approval",
   "queue": [
     {
@@ -465,11 +465,15 @@
       "file_name": "part_2_sheldon_twitter_stalker_27s.mp4",
       "title": "[Part 2/4] Sheldon stalks James Earl Jones on Twitter 😭",
       "caption": "Sheldon warning James Earl Jones about weirdos while literally stalking him to a sushi restaurant is peak Sheldon logic 💀\n\nWould you ever confront a celebrity like this? Let us know below 👇\n\n#TheBigBangTheory #SheldonCooper #JamesEarlJones #SitcomVault #Sitcoms #Comedy",
-      "status": "approved_for_publishing",
+      "status": "posted",
       "scheduled_for": "2026-10-20 19:30",
       "duration": 27.0,
       "format_version": "v2_4part",
-      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ"
+      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ",
+      "instagram_media_id": "17947602015071602",
+      "instagram_url": "https://www.instagram.com/reel/DesCOvqD9z2/",
+      "instagram_code": "DesCOvqD9z2",
+      "posted_at": "2026-10-19T19:43:13.111535"
     },
     {
       "queue_index": 20,

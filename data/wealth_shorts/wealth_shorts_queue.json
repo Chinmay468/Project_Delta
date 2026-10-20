@@ -478,11 +478,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_18_2_Types_of_People!__r-on3iKh5U.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_18_2_Types_of_People!__r-on3iKh5U.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:41",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_18_2_Types_of_People!__r-on3iKh5U.mp4"
+      "filename": "asset_vault_18_2_Types_of_People!__r-on3iKh5U.mp4",
+      "youtube_id": "NbGgubH8N9Q",
+      "youtube_url": "https://www.youtube.com/shorts/NbGgubH8N9Q",
+      "published_at": "2026-10-20T18:22:10.295885"
     },
     {
       "index": 19,
@@ -1039,6 +1042,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 24,
-  "posted_items": 17
+  "pending_items": 23,
+  "posted_items": 18
 }

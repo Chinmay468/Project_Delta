@@ -1,8 +1,8 @@
 {
   "channel": "@sitcomvaultdaily",
   "total_items": 21,
-  "pending_items": 2,
-  "posted_items": 19,
+  "pending_items": 1,
+  "posted_items": 20,
   "last_updated": "Pilot batch updated with v2 approval",
   "queue": [
     {
@@ -483,11 +483,15 @@
       "file_name": "part_3_i_like_star_wars_too_20s.mp4",
       "title": "[Part 3/4] James Earl Jones drops the ultimate plot twist 😳",
       "caption": "Everyone thought James Earl Jones was about to call security... then he dropped the most wholesome line ever ❤️\n\nDid this scene catch you off guard the first time? 👇\n\n#TheBigBangTheory #JamesEarlJones #SheldonCooper #StarWars #SitcomVault #Comedy",
-      "status": "approved_for_publishing",
+      "status": "posted",
       "scheduled_for": "2026-10-21 19:30",
       "duration": 20.0,
       "format_version": "v2_4part",
-      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ"
+      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ",
+      "instagram_media_id": "18059075627801264",
+      "instagram_url": "https://www.instagram.com/reel/DeueEOYkeuf/",
+      "instagram_code": "DeueEOYkeuf",
+      "posted_at": "2026-10-20T18:24:57.758350"
     },
     {
       "queue_index": 21,

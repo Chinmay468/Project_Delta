@@ -1,5 +1,11 @@
 import os
 import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
 import json
 import time
 import urllib.parse
@@ -90,13 +96,14 @@ def main():
     print(f"\nDirect Auth Link:\n{auth_url}\n")
     print("=" * 60 + "\n", flush=True)
 
-    server = HTTPServer(("127.0.0.1", PORT), OAuthCallbackHandler)
+    server = HTTPServer(("localhost", PORT), OAuthCallbackHandler)
     webbrowser.open(auth_url)
 
     print(f"Waiting for authorization callback on port {PORT}...", flush=True)
     while auth_code is None:
         server.handle_request()
 
+    server.server_close()
     print("\n[+] Authorization code received from Google! Exchanging for permanent tokens...", flush=True)
 
     token_url = "https://oauth2.googleapis.com/token"

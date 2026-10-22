@@ -300,13 +300,25 @@ def commit_and_push_queue(queue_file, commit_msg):
         log("Not running in GitHub Actions. Skipping git push.")
         return
 
-    log("Running in GitHub Actions. Committing and pushing updated queue...")
-    subprocess.run(["git", "config", "--global", "user.name", "github-actions[bot]"], check=True)
-    subprocess.run(["git", "config", "--global", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
-    subprocess.run(["git", "add", str(queue_file)], check=True)
-    subprocess.run(["git", "commit", "-m", commit_msg], check=True)
-    subprocess.run(["git", "push", "origin", "main"], check=True)
-    log("Queue state pushed to GitHub successfully.")
+    try:
+        log("Running in GitHub Actions. Committing and pushing updated queue...")
+        subprocess.run(["git", "config", "--global", "user.name", "github-actions[bot]"], check=True)
+        subprocess.run(["git", "config", "--global", "user.email", "github-actions[bot]@users.noreply.github.com"], check=True)
+        subprocess.run(["git", "add", str(queue_file)], check=True)
+        subprocess.run(["git", "commit", "-m", commit_msg], check=True)
+
+        for attempt in range(5):
+            res = subprocess.run(["git", "push", "origin", "main"], capture_output=True, text=True)
+            if res.returncode == 0:
+                log("Queue state pushed to GitHub successfully.")
+                return
+            log(f"[GIT PUSH] Attempt {attempt + 1} rejected. Pulling rebase and retrying...")
+            subprocess.run(["git", "pull", "--rebase", "origin", "main"], capture_output=True)
+            time.sleep(2)
+
+        log("[WARN] git push failed after 5 rebase attempts.")
+    except Exception as e:
+        log(f"[GIT ERROR] Failed to commit and push queue: {e}")
 
 def delete_scheduled_videos(youtube):
     log("Fetching all scheduled/private videos on channel...")

@@ -559,11 +559,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_21_Will_YOU_Become_a_Millionaire_XpQlr-ucgx4.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_21_Will_YOU_Become_a_Millionaire_XpQlr-ucgx4.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:41",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_21_Will_YOU_Become_a_Millionaire_XpQlr-ucgx4.mp4"
+      "filename": "asset_vault_21_Will_YOU_Become_a_Millionaire_XpQlr-ucgx4.mp4",
+      "youtube_id": "dqkdgv0JGqU",
+      "youtube_url": "https://www.youtube.com/shorts/dqkdgv0JGqU",
+      "published_at": "2026-10-23T18:29:02.145004"
     },
     {
       "index": 22,
@@ -1048,6 +1051,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 21,
-  "posted_items": 20
+  "pending_items": 20,
+  "posted_items": 21
 }

@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 15,
-  "pending_items": 25,
+  "posted_items": 16,
+  "pending_items": 24,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -245,14 +245,15 @@
       "file_name": "part_4_leonard_is_a_weeny_15s.mp4",
       "title": "[Part 4/4] 'Leonard sounds like a real weeny' 💀",
       "caption": "James Earl Jones immediately adopting Sheldon and roasting Leonard within 10 seconds of meeting him 😭\n\nIs Leonard really a weeny here? Let's settle this in the comments 👇\n\n#TheBigBangTheory #SheldonCooper #JamesEarlJones #LeonardHofstadter #SitcomVault #Sitcoms",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1375658667709319",
+      "facebook_url": "https://www.facebook.com/reel/1375658667709319",
       "scheduled_for": "2026-10-24 14:00",
       "facebook_scheduled_for": "2026-10-24 14:00",
       "duration": 15.2,
-      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ"
+      "mega_folder": "https://mega.nz/folder/34okAaJA#14KYGPHIO7fNnWR75MezeQ",
+      "facebook_posted_at": "2026-10-23T18:11:10"
     },
     {
       "queue_index": 17,

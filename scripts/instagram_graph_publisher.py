@@ -398,6 +398,8 @@ def main():
         return
 
     # Select item to post
+    from datetime import timezone
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if args.post_index:
         matched = [q for q in queue if q.get("queue_index") == args.post_index]
         if not matched:
@@ -405,6 +407,11 @@ def main():
             sys.exit(1)
         target_item = matched[0]
     else:
+        if not args.dry_run:
+            already_today = [q for q in queue if (q.get("posted_at") or "")[:10] == today_utc]
+            if already_today:
+                log(f"[DAILY GUARD] Reel #{already_today[0].get('queue_index')} was already published today ({today_utc} UTC). Skipping duplicate run.")
+                return
         pending = [q for q in queue if q.get("status") != "posted" and not q.get("instagram_media_id")]
         if not pending:
             log("All items in queue are already posted!")
@@ -444,7 +451,7 @@ def main():
             target_item["instagram_media_id"] = pub_result["media_id"]
             target_item["instagram_url"] = pub_result["url"]
             target_item["instagram_code"] = pub_result.get("shortcode", "")
-            target_item["posted_at"] = datetime.now().isoformat()
+            target_item["posted_at"] = datetime.now(timezone.utc).isoformat()
 
             if "posted_items" in q_data:
                 q_data["posted_items"] = sum(1 for q in queue if q.get("status") == "posted" or q.get("instagram_media_id"))

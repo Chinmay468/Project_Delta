@@ -409,6 +409,12 @@ def main():
 
     from datetime import timezone
     today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if not getattr(args, "force", False) and not args.dry_run:
+        already_today = [q for q in queue if (q.get("published_at") or "")[:10] == today_str]
+        if already_today:
+            log(f"[DAILY GUARD] Video #{already_today[0].get('index', already_today[0].get('queue_index', 1))} was already published today ({today_str} UTC) for {cfg['name']}. Skipping duplicate run.")
+            return
+
     item_date = (next_item.get("scheduled_time") or next_item.get("publish_at") or "")[:10]
     if not getattr(args, "force", False) and item_date and item_date > today_str:
         log(f"[SCHEDULE GUARD] Next item #{next_item.get('index', 1)} is scheduled for {item_date}. Current date is {today_str}. Upcoming dates are already scheduled on YouTube Studio. Skipping run.")
@@ -433,7 +439,7 @@ def main():
         # Check if a high-retention trim window is defined for this clip
         trim_start = next_item.get("trim_start")
         trim_end = next_item.get("trim_end")
-        is_pre_rendered = video_path.name.startswith("part_") or video_path.name.startswith("reel_")
+        is_pre_rendered = video_path.name.startswith("part_") or video_path.name.startswith("reel_") or video_path.name.startswith("batch")
         if trim_start is not None and trim_end is not None and not is_pre_rendered and "_sentences_" not in video_path.name:
             duration = float(trim_end) - float(trim_start)
             log(f"[TRIM] High-retention trim specified: {trim_start}s -> {trim_end}s ({duration:.1f}s total duration)")
@@ -468,7 +474,7 @@ def main():
             # Update item in queue
             next_item["youtube_id"] = vid_id
             next_item["youtube_url"] = yt_url
-            next_item["published_at"] = datetime.now().isoformat()
+            next_item["published_at"] = datetime.now(timezone.utc).isoformat()
 
             if args.channel == "sitcom_vault":
                 # For Sitcom Vault, queue status tracks Instagram posting

@@ -2,8 +2,9 @@ name: Daily Instagram Reels Scheduler
 
 on:
   schedule:
-    # 14:05 UTC is 19:35 IST (7:35 PM IST) -- 5-minute offset avoids top-of-the-hour runner starvation
-    - cron: '5 14 * * *'
+    # Primary window at 11:23 UTC (16:53 IST) to offset GitHub's 2-3h schedule delay, plus backup at 14:17 UTC
+    - cron: '23 11 * * *'
+    - cron: '17 14 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

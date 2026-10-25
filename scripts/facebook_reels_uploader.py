@@ -294,6 +294,8 @@ def post_facebook_reel(queue_path: Path = None, target_index: int = None, dry_ru
     items = queue_data.get("queue", [])
     target_item = None
 
+    from datetime import datetime, timezone
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     if target_index is not None:
         matched = [it for it in items if it.get("queue_index") == target_index]
         if not matched:
@@ -301,6 +303,11 @@ def post_facebook_reel(queue_path: Path = None, target_index: int = None, dry_ru
             return False
         target_item = matched[0]
     else:
+        if not dry_run:
+            already_today = [it for it in items if (it.get("facebook_posted_at") or "")[:10] == today_utc]
+            if already_today:
+                print(f"[FB DAILY GUARD] Reel #{already_today[0].get('queue_index')} was already published to Facebook today ({today_utc} UTC). Skipping duplicate run.")
+                return True
         # Pick the next item that hasn't been posted to Facebook yet
         pending_fb = [it for it in items if not it.get("facebook_video_id") and it.get("status") not in ["missing_file", "posted"]]
         if not pending_fb:
@@ -349,7 +356,7 @@ def post_facebook_reel(queue_path: Path = None, target_index: int = None, dry_ru
         # Update queue item
         target_item["facebook_video_id"] = result["video_id"]
         target_item["facebook_url"] = result["url"]
-        target_item["facebook_posted_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+        target_item["facebook_posted_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         target_item["facebook_status"] = "posted"
         if target_queue_file.name == "facebook_queue.json":
             target_item["status"] = "posted"

@@ -1,5 +1,11 @@
 import os
 import sys
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+if hasattr(sys.stderr, "reconfigure"):
+    sys.stderr.reconfigure(encoding="utf-8")
+
 import json
 import time
 import urllib.parse
@@ -66,7 +72,7 @@ def main():
         print(f"Error: {CLIENT_SECRET_FILE} not found!")
         sys.exit(1)
 
-    with open(CLIENT_SECRET_FILE, "r") as f:
+    with open(CLIENT_SECRET_FILE, "r", encoding="utf-8") as f:
         cs_data = json.load(f)
     client_type = "installed" if "installed" in cs_data else "web"
     client_id = cs_data[client_type]["client_id"]
@@ -129,7 +135,7 @@ def main():
         "expiry": expiry
     }
 
-    TOKEN_FILE.write_text(json.dumps(token_save, indent=2))
+    TOKEN_FILE.write_text(json.dumps(token_save, indent=2), encoding="utf-8")
     print(f"✅ Token saved successfully to: {TOKEN_FILE}", flush=True)
 
     # Verify channel identity
@@ -160,8 +166,9 @@ def main():
     )
     if pub_proc.returncode == 0:
         print("✅ YouTube Short published successfully!", flush=True)
-        subprocess.run(["git", "add", "data/wealth_shorts/wealth_shorts_queue.json"], cwd=str(ROOT_DIR), check=False)
+        subprocess.run(["git", "add", "data/wealth_shorts/wealth_shorts_queue.json", "scripts/robust_auth_asset_vault.py"], cwd=str(ROOT_DIR), check=False)
         subprocess.run(["git", "commit", "-m", "chore: record posted asset vault short [skip ci]"], cwd=str(ROOT_DIR), check=False)
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(ROOT_DIR), check=False)
         subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT_DIR), check=False)
     else:
         print(f"[WARN] Publishing returned exit code {pub_proc.returncode}", flush=True)

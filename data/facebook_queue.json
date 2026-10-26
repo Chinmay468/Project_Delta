@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 19,
-  "pending_items": 21,
+  "posted_items": 20,
+  "pending_items": 20,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -319,12 +319,13 @@
       "caption": "Penny dialed Beverly directly to surprise Leonard and Beverly immediately called out his emotional manipulation 💀\n\nPenny calling Beverly is top tier girlfriend revenge 😂 What would you do in Leonard's shoes? 👇\n\n#TheBigBangTheory #BeverlyHofstadter #LeonardHofstadter #Penny #SitcomVault #ComedyClips",
       "scheduled_for": "2026-10-28 14:00",
       "facebook_scheduled_for": "2026-10-28 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1426179155704033",
+      "facebook_url": "https://www.facebook.com/reel/1426179155704033",
       "duration": 26.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-10-27T01:31:23.671836+05:30"
     },
     {
       "queue_index": 21,

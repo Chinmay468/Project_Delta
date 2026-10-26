@@ -44,6 +44,25 @@ DEFAULT_PAGE_ID = "1304317289439428"  # Sitcom Vault Page ID
 GRAPH_API_VERSION = "v20.0"
 
 
+
+def _get_ist_date_str(ts_val):
+    if not ts_val:
+        return ""
+    from datetime import timezone, timedelta
+    ist_tz = timezone(timedelta(hours=5, minutes=30))
+    ts_str = str(ts_val).strip()
+    try:
+        if ts_str.endswith("Z"):
+            dt = datetime.fromisoformat(ts_str[:-1] + "+00:00")
+        else:
+            dt = datetime.fromisoformat(ts_str)
+        if dt.tzinfo is None:
+            # Naive timestamps from GitHub Actions are UTC
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(ist_tz).strftime("%Y-%m-%d")
+    except Exception:
+        return ts_str[:10]
+
 def get_credentials():
     """Retrieves FB_PAGE_ID and FB_PAGE_ACCESS_TOKEN from env or .env file."""
     env_vars = {}
@@ -294,8 +313,9 @@ def post_facebook_reel(queue_path: Path = None, target_index: int = None, dry_ru
     items = queue_data.get("queue", [])
     target_item = None
 
-    from datetime import datetime, timezone
-    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    from datetime import datetime, timezone, timedelta
+    ist_tz = timezone(timedelta(hours=5, minutes=30))
+    today_ist = datetime.now(ist_tz).strftime("%Y-%m-%d")
     if target_index is not None:
         matched = [it for it in items if it.get("queue_index") == target_index]
         if not matched:
@@ -304,9 +324,9 @@ def post_facebook_reel(queue_path: Path = None, target_index: int = None, dry_ru
         target_item = matched[0]
     else:
         if not dry_run:
-            already_today = [it for it in items if (it.get("facebook_posted_at") or "")[:10] == today_utc]
+            already_today = [it for it in items if _get_ist_date_str(it.get("facebook_posted_at")) == today_ist]
             if already_today:
-                print(f"[FB DAILY GUARD] Reel #{already_today[0].get('queue_index')} was already published to Facebook today ({today_utc} UTC). Skipping duplicate run.")
+                print(f"[FB DAILY GUARD] Reel #{already_today[0].get('queue_index')} was already published to Facebook today ({today_ist} IST). Skipping duplicate run.")
                 return True
         # Pick the next item that hasn't been posted to Facebook yet
         pending_fb = [it for it in items if not it.get("facebook_video_id") and it.get("status") not in ["missing_file", "posted"]]
@@ -356,7 +376,7 @@ def post_facebook_reel(queue_path: Path = None, target_index: int = None, dry_ru
         # Update queue item
         target_item["facebook_video_id"] = result["video_id"]
         target_item["facebook_url"] = result["url"]
-        target_item["facebook_posted_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        target_item["facebook_posted_at"] = datetime.now(timezone(timedelta(hours=5, minutes=30))).isoformat()
         target_item["facebook_status"] = "posted"
         if target_queue_file.name == "facebook_queue.json":
             target_item["status"] = "posted"

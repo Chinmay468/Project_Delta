@@ -2,8 +2,8 @@ name: Daily YouTube Sitcom Vault Scheduler
 
 on:
   schedule:
-    # Primary window at 11:27 UTC (16:57 IST) to offset GitHub's 2-3h schedule delay, plus backup at 14:23 UTC
-    - cron: '27 11 * * *'
+    # Primary window at ~10:40 UTC (4:10 PM IST) to compensate for GitHub's ~3h15m cron queue delay (landing ~7:30 PM IST)
+    - cron: '45 10 * * *'
     - cron: '23 14 * * *'
   workflow_dispatch:
     inputs:

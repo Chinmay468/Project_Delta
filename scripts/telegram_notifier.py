@@ -12,7 +12,9 @@ Default Bot:
 import os
 import sys
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+
+IST = timezone(timedelta(hours=5, minutes=30))
 import requests
 try:
     from dotenv import dotenv_values
@@ -107,7 +109,7 @@ def notify_published(
     """
     Dispatches a formatted alert when a video is published successfully.
     """
-    now_str = datetime.now().strftime("%Y-%m-%d %I:%M %p IST")
+    now_str = datetime.now(IST).strftime("%Y-%m-%d %I:%M %p IST")
     
     # Platform badge emoji
     p_lower = platform.lower()
@@ -139,7 +141,7 @@ def notify_published(
 
 def notify_error(platform: str, channel: str, error_msg: str, title: str = None) -> bool:
     """Dispatches an alert if a daily publishing run encountered an issue."""
-    now_str = datetime.now().strftime("%Y-%m-%d %I:%M %p IST")
+    now_str = datetime.now(IST).strftime("%Y-%m-%d %I:%M %p IST")
     message = (
         f"⚠️ *Publishing Alert / Notice*\n\n"
         f"📱 *Platform:* {platform}\n"

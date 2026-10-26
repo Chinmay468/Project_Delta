@@ -62,6 +62,25 @@ CHANNEL_CONFIGS = {
     }
 }
 
+
+def _get_ist_date_str(ts_val):
+    if not ts_val:
+        return ""
+    from datetime import timezone, timedelta
+    ist_tz = timezone(timedelta(hours=5, minutes=30))
+    ts_str = str(ts_val).strip()
+    try:
+        if ts_str.endswith("Z"):
+            dt = datetime.fromisoformat(ts_str[:-1] + "+00:00")
+        else:
+            dt = datetime.fromisoformat(ts_str)
+        if dt.tzinfo is None:
+            # Naive timestamps from GitHub Actions are UTC
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(ist_tz).strftime("%Y-%m-%d")
+    except Exception:
+        return ts_str[:10]
+
 def log(msg):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
 
@@ -407,12 +426,13 @@ def main():
     next_item = pending[0]
     log(f"Selected next item: #{next_item.get('index', 1)}: {next_item['title']}")
 
-    from datetime import timezone
-    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    from datetime import timezone, timedelta
+    ist_tz = timezone(timedelta(hours=5, minutes=30))
+    today_str = datetime.now(ist_tz).strftime("%Y-%m-%d")
     if not getattr(args, "force", False) and not args.dry_run:
-        already_today = [q for q in queue if (q.get("published_at") or "")[:10] == today_str]
+        already_today = [q for q in queue if _get_ist_date_str(q.get("published_at")) == today_str]
         if already_today:
-            log(f"[DAILY GUARD] Video #{already_today[0].get('index', already_today[0].get('queue_index', 1))} was already published today ({today_str} UTC) for {cfg['name']}. Skipping duplicate run.")
+            log(f"[DAILY GUARD] Video #{already_today[0].get('index', already_today[0].get('queue_index', 1))} was already published today ({today_str} IST) for {cfg['name']}. Skipping duplicate run.")
             return
 
     item_date = (next_item.get("scheduled_time") or next_item.get("publish_at") or "")[:10]
@@ -474,7 +494,7 @@ def main():
             # Update item in queue
             next_item["youtube_id"] = vid_id
             next_item["youtube_url"] = yt_url
-            next_item["published_at"] = datetime.now(timezone.utc).isoformat()
+            next_item["published_at"] = datetime.now(timezone(timedelta(hours=5, minutes=30))).isoformat()
 
             if args.channel == "sitcom_vault":
                 # For Sitcom Vault, queue status tracks Instagram posting

@@ -2,8 +2,8 @@ name: Daily YouTube Asset Vault Scheduler
 
 on:
   schedule:
-    # Primary window at 11:17 UTC (16:47 IST) to offset GitHub's 2-3h schedule delay, plus backup at 14:11 UTC
-    - cron: '17 11 * * *'
+    # Primary window at ~10:40 UTC (4:10 PM IST) to compensate for GitHub's ~3h15m cron queue delay (landing ~7:30 PM IST)
+    - cron: '35 10 * * *'
     - cron: '11 14 * * *'
   workflow_dispatch:
     inputs:

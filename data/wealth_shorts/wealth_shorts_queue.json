@@ -694,11 +694,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_26_The_Real_SECRET_of_Financial_Freedo_1C3XnLFd4I8.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_26_The_Real_SECRET_of_Financial_Freedo_1C3XnLFd4I8.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:41",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_26_The_Real_SECRET_of_Financial_Freedo_1C3XnLFd4I8.mp4"
+      "filename": "asset_vault_26_The_Real_SECRET_of_Financial_Freedo_1C3XnLFd4I8.mp4",
+      "youtube_id": "JB9fjwiEUyI",
+      "youtube_url": "https://www.youtube.com/shorts/JB9fjwiEUyI",
+      "published_at": "2026-10-28T01:20:38.979277+05:30"
     },
     {
       "index": 27,
@@ -1063,6 +1066,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 16,
-  "posted_items": 25
+  "pending_items": 15,
+  "posted_items": 26
 }

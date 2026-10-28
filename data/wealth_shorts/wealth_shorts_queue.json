@@ -721,11 +721,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_27_The_PROBLEM_With_The_Majority_Of_Pe_1EgSsciabhM.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_27_The_PROBLEM_With_The_Majority_Of_Pe_1EgSsciabhM.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:41",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_27_The_PROBLEM_With_The_Majority_Of_Pe_1EgSsciabhM.mp4"
+      "filename": "asset_vault_27_The_PROBLEM_With_The_Majority_Of_Pe_1EgSsciabhM.mp4",
+      "youtube_id": "XV9AErR0Z8g",
+      "youtube_url": "https://www.youtube.com/shorts/XV9AErR0Z8g",
+      "published_at": "2026-10-29T00:59:23.090238+05:30"
     },
     {
       "index": 28,
@@ -1066,6 +1069,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 15,
-  "posted_items": 26
+  "pending_items": 14,
+  "posted_items": 27
 }

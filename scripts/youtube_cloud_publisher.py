@@ -58,7 +58,7 @@ CHANNEL_CONFIGS = {
         "token_env": "YOUTUBE_TOKEN_SITCOM_VAULT",
         "local_token": CONFIG_DIR / "token_sitcom.json",
         "mega_folder": "https://mega.nz/folder/egwTiY4L#4K5dT03RmF_5KkU8mgFU-g",
-        "local_media_dirs": [Path(r"D:\Media\shorts\optimized"), Path(r"D:\Media\shorts\diepvo8265_reels"), Path(r"D:\Media\shorts\himym")]
+        "local_media_dirs": [ROOT / "cloud_upload_3weeks_sitcom", ROOT / "cloud_upload_4parts", ROOT / "cloud_upload_batch3_james_earl_jones", Path(r"D:\Media\shorts\optimized"), Path(r"D:\Media\shorts\diepvo8265_reels"), Path(r"D:\Media\shorts\himym")]
     }
 }
 

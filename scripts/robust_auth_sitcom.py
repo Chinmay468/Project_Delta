@@ -168,6 +168,7 @@ def main():
         # Push queue update
         subprocess.run(["git", "add", "data/instagram_queue.json"], cwd=str(ROOT_DIR), check=False)
         subprocess.run(["git", "commit", "-m", "chore: record posted sitcom vault short [skip ci]"], cwd=str(ROOT_DIR), check=False)
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(ROOT_DIR), check=False)
         subprocess.run(["git", "push", "origin", "main"], cwd=str(ROOT_DIR), check=False)
     else:
         print(f"[WARN] Publishing returned exit code {pub_proc.returncode}", flush=True)

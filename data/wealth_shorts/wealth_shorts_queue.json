@@ -775,11 +775,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_29_Be_A_Long_Term_Investor_-_That's_Wh_KC-FW4VPz4E.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_29_Be_A_Long_Term_Investor_-_That's_Wh_KC-FW4VPz4E.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:41",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_29_Be_A_Long_Term_Investor_-_That's_Wh_KC-FW4VPz4E.mp4"
+      "filename": "asset_vault_29_Be_A_Long_Term_Investor_-_That's_Wh_KC-FW4VPz4E.mp4",
+      "youtube_id": "N-jhJ0vZ52U",
+      "youtube_url": "https://www.youtube.com/shorts/N-jhJ0vZ52U",
+      "published_at": "2026-10-31T00:45:10.491132+05:30"
     },
     {
       "index": 30,
@@ -1072,6 +1075,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 13,
-  "posted_items": 28
+  "pending_items": 12,
+  "posted_items": 29
 }

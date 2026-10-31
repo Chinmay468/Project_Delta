@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 24,
-  "pending_items": 16,
+  "posted_items": 25,
+  "pending_items": 15,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -409,12 +409,13 @@
       "caption": "Leonard is literally on a boat in the middle of a storm and Sheldon calls him because the DVD cases were switched 😭\n\nWould you have answered Sheldon's call in the middle of a storm? 👇\n\n#TheBigBangTheory #SheldonCooper #LeonardHofstadter #SitcomReels #BackToTheFuture #Comedy",
       "scheduled_for": "2026-11-02 14:00",
       "facebook_scheduled_for": "2026-11-02 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1649024543332935",
+      "facebook_url": "https://www.facebook.com/reel/1649024543332935",
       "duration": 26.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-01T00:09:19.681094+05:30"
     },
     {
       "queue_index": 26,

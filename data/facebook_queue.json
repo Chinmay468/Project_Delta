@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 25,
-  "pending_items": 15,
+  "posted_items": 26,
+  "pending_items": 14,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -427,12 +427,13 @@
       "caption": "With Leonard out of town, Sheldon gets lonely and ends up crawling into Penny's bed for comfort 😭\n\nSheldon and Penny's sibling bond is secretly the best friendship in sitcom history ❤️ Agree or disagree? 👇\n\n#TheBigBangTheory #SheldonCooper #PennyHofstadter #SitcomVault #FunnyMoments #Sitcoms",
       "scheduled_for": "2026-11-03 14:00",
       "facebook_scheduled_for": "2026-11-03 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1152403653900809",
+      "facebook_url": "https://www.facebook.com/reel/1152403653900809",
       "duration": 24.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-02T00:30:56.411258+05:30"
     },
     {
       "queue_index": 27,

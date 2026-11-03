@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 27,
-  "pending_items": 13,
+  "posted_items": 28,
+  "pending_items": 12,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -463,12 +463,13 @@
       "caption": "Late night heart-to-heart between Sheldon and Penny showing why their chemistry carried the show for 12 seasons ❤️\n\nWho had better chemistry: Sheldon & Penny or Sheldon & Amy? Settle the debate 👇\n\n#TheBigBangTheory #SheldonAndPenny #PennyHofstadter #SheldonCooper #SitcomReels #Sitcoms",
       "scheduled_for": "2026-11-05 14:00",
       "facebook_scheduled_for": "2026-11-05 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1098375123018486",
+      "facebook_url": "https://www.facebook.com/reel/1098375123018486",
       "duration": 22.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-04T02:05:03.976750+05:30"
     },
     {
       "queue_index": 29,

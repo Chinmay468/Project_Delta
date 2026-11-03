@@ -856,11 +856,14 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_32_I'VE_BEEN_TO_HELL_AND_BACK!_7DtkrTrTfF0.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_32_I'VE_BEEN_TO_HELL_AND_BACK!_7DtkrTrTfF0.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault",
       "created_at": "2026-10-03T10:49:41",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "filename": "asset_vault_32_I'VE_BEEN_TO_HELL_AND_BACK!_7DtkrTrTfF0.mp4"
+      "filename": "asset_vault_32_I'VE_BEEN_TO_HELL_AND_BACK!_7DtkrTrTfF0.mp4",
+      "youtube_id": "U3iOIrI69JU",
+      "youtube_url": "https://www.youtube.com/shorts/U3iOIrI69JU",
+      "published_at": "2026-11-04T02:10:48.241984+05:30"
     },
     {
       "index": 33,
@@ -1081,6 +1084,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 10,
-  "pending_items": 10,
-  "posted_items": 31
+  "pending_items": 9,
+  "posted_items": 32
 }

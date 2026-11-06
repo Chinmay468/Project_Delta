@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 30,
-  "pending_items": 10,
+  "posted_items": 31,
+  "pending_items": 9,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -517,12 +517,13 @@
       "caption": "Sheldon started kissing Amy out of pure spite—and then realized he actually liked it 😳❤️\n\nIs this the best romantic moment in the entire run of The Big Bang Theory? Vote below! 👇\n\n#TheBigBangTheory #Shamy #FirstKiss #SheldonCooper #AmyFarrahFowler #SitcomReels",
       "scheduled_for": "2026-11-08 14:00",
       "facebook_scheduled_for": "2026-11-08 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1861654481684347",
+      "facebook_url": "https://www.facebook.com/reel/1861654481684347",
       "duration": 22.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-07T02:00:14.146461+05:30"
     },
     {
       "queue_index": 32,

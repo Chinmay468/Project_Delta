@@ -262,13 +262,27 @@ def clean_youtube_metadata(item, cfg):
         )
         tags = ["Shorts", "Nature", "Relaxing Nature", "4K Nature", "Travel", "Scenery", "Earth", "Landscape"]
     elif cfg["name"] == "The Asset Vault":
+        # Strip all existing hashtags from title to keep it clean and high-CTR
+        hook_title = re.sub(r'#\S+', '', cleaned_title).strip()
+        hook_title = re.sub(r'\s+', ' ', hook_title).strip(' -:')
+        if not hook_title.lower().endswith('#shorts'):
+            cleaned_title = f"{hook_title} #Shorts"
+        else:
+            cleaned_title = hook_title
+
         clean_desc = (
-            f"{cleaned_title}\n\n"
+            f"{hook_title}\n\n"
             "Daily financial wisdom, wealth-building strategies, and success mindsets.\n\n"
-            "🔔 Subscribe to @theassetvault000 for daily wealth & investing shorts!\n\n"
-            "#Shorts #Finance #Wealth #Money #Investing #Business #Success"
+            "💰 The Asset Vault — daily wealth-building strategies, investing insights, and financial mindset.\n"
+            "🔔 Subscribe to @theassetvault000 for daily wealth & financial freedom lessons!\n"
+            "💬 What is your #1 money rule? Let us know below!\n\n"
+            "#Shorts #Finance #Wealth #Money #Investing #Business #Success #FinancialFreedom"
         )
-        tags = ["Shorts", "Finance", "Wealth", "Money", "Investing", "Business", "Success", "Financial Freedom"]
+        tags = [
+            "Shorts", "Finance", "Wealth", "Money", "Investing",
+            "Business", "Success", "Financial Freedom", "Assets",
+            "Passive Income", "Millionaire Mindset", "The Asset Vault"
+        ]
     else:
         clean_desc = re.sub(r'#(reels|reelsinstagram|explorepage|viralreels|comedyreels)\w*', '', raw_desc, flags=re.IGNORECASE)
         clean_desc = re.sub(r'(?i)double-tap[^\n]*', '', clean_desc).strip()

@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 33,
-  "pending_items": 7,
+  "posted_items": 34,
+  "pending_items": 6,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -571,12 +571,13 @@
       "caption": "Leonard tracked down the video store owner only to find out he passed away peacefully years ago 😭\n\nSheldon still insisting on reimbursing the next of kin is peak torment 💀 Thoughts? 👇\n\n#TheBigBangTheory #LeonardHofstadter #SheldonCooper #SitcomVault #FunnyMoments #Sitcoms",
       "scheduled_for": "2026-11-11 14:00",
       "facebook_scheduled_for": "2026-11-11 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "969171309211046",
+      "facebook_url": "https://www.facebook.com/reel/969171309211046",
       "duration": 25.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-10T02:37:03.122880+05:30"
     },
     {
       "queue_index": 35,

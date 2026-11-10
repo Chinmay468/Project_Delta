@@ -215,6 +215,29 @@ def download_from_mega(mega_folder, filename, download_dir, item=None, cfg=None)
                     log(f"Successfully retrieved from MEGA (matched by index {idx}): {f}")
                     return f
 
+        # 3. Direct yt-dlp fallback (for cloud runners or when file is not yet staged in MEGA)
+    source_url = (item.get("source_url") if item else None) or (f"https://www.youtube.com/shorts/{vid_id}" if (item and vid_id) else None)
+    if source_url:
+        log(f"[FALLBACK] Attempting direct yt-dlp download from source: {source_url}...")
+        fallback_out = download_dir / clean_name if clean_name else download_dir / f"{vid_id}.mp4"
+        try:
+            import yt_dlp
+            ydl_opts = {
+                "outtmpl": str(fallback_out),
+                "format": "bestvideo[height<=1080][ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+                "quiet": True,
+                "no_warnings": True,
+                "overwrites": True
+            }
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                ydl.download([source_url])
+            if fallback_out.exists() and fallback_out.stat().st_size > 0:
+                mb_size = fallback_out.stat().st_size / (1024 * 1024)
+                log(f"Successfully retrieved via direct yt-dlp fallback: {fallback_out} ({mb_size:.2f} MB)")
+                return fallback_out
+        except Exception as err:
+            log(f"[WARN] yt-dlp direct download fallback failed: {err}")
+
     raise FileNotFoundError(f"Could not download or find video for item: {display_name}")
 
 def clean_youtube_metadata(item, cfg):

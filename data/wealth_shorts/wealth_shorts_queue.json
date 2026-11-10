@@ -1309,10 +1309,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_42_Where_Do_YOU_Keep_Your_Wealth_LIfolnuJsa0.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_42_Where_Do_YOU_Keep_Your_Wealth_LIfolnuJsa0.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:28:41"
+      "created_at": "2026-11-10T16:28:41",
+      "youtube_id": "wU2gmRptA1Y",
+      "youtube_url": "https://www.youtube.com/shorts/wU2gmRptA1Y",
+      "published_at": "2026-11-10T17:28:07.522758+05:30"
     },
     {
       "index": 43,
@@ -2043,6 +2046,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 23,
-  "posted_items": 33
+  "pending_items": 22,
+  "posted_items": 34
 }

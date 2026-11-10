@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 34,
-  "pending_items": 6,
+  "posted_items": 35,
+  "pending_items": 5,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -589,12 +589,13 @@
       "caption": "Penny sees Leonard's burning red skin from the itchy sweater: 'Is that sweater made of bees?!' 🐝😭\n\nLeonard's refusal to admit defeat even while covered in hives is iconic stubbornness 😂 Agree? 👇\n\n#TheBigBangTheory #PennyHofstadter #LeonardHofstadter #SitcomReels #FunnyMoments #Comedy",
       "scheduled_for": "2026-11-12 14:00",
       "facebook_scheduled_for": "2026-11-12 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1116493874584904",
+      "facebook_url": "https://www.facebook.com/reel/1116493874584904",
       "duration": 25.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-11T02:24:55.362974+05:30"
     },
     {
       "queue_index": 36,

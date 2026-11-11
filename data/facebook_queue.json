@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 35,
-  "pending_items": 5,
+  "posted_items": 36,
+  "pending_items": 4,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -607,12 +607,13 @@
       "caption": "Leonard suffered for days in the sweater only for Sheldon to reveal he paid the late fee 7 years ago 💀\n\nIs this the most diabolical thing Sheldon Cooper has ever pulled off? Vote below 👇\n\n#TheBigBangTheory #SheldonCooper #LeonardHofstadter #SitcomVault #PlotTwist #Sitcoms",
       "scheduled_for": "2026-11-13 14:00",
       "facebook_scheduled_for": "2026-11-13 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "4606303679588425",
+      "facebook_url": "https://www.facebook.com/reel/4606303679588425",
       "duration": 26.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-12T03:00:02.416421+05:30"
     },
     {
       "queue_index": 37,

@@ -162,6 +162,22 @@ def download_from_mega(mega_folder, filename, download_dir, item=None, cfg=None)
         if target_path.exists() and target_path.stat().st_size > 0:
             log(f"File already downloaded: {target_path} ({target_path.stat().st_size / (1024*1024):.2f} MB)")
             return target_path
+        matched_pre = [p for p in download_dir.rglob("*") if p.is_file() and p.name == clean_name and p.stat().st_size > 0]
+        if matched_pre:
+            log(f"File already present in media_downloads subfolder: {matched_pre[0]} ({matched_pre[0].stat().st_size / (1024*1024):.2f} MB)")
+            return matched_pre[0]
+
+    if item:
+        vid_id = item.get("id", "").replace("asset_vault_", "")
+        idx = item.get("index") or item.get("queue_index")
+        for f in download_dir.rglob("*.mp4"):
+            if f.is_file() and f.stat().st_size > 0:
+                if vid_id and vid_id in f.name:
+                    log(f"File already present in media_downloads (id match): {f}")
+                    return f
+                if idx and (f"_{idx:02d}_" in f.name or f"_{idx}_" in f.name):
+                    log(f"File already present in media_downloads (index match): {f}")
+                    return f
 
     display_name = clean_name or (item.get("title") if item else "unknown")
     log(f"Downloading '{display_name}' from MEGA folder {mega_folder}...")

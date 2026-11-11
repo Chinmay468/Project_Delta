@@ -1381,10 +1381,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_44_Why_Saving_Money_is_LOSING_-_The_Tr_22qHwhEbfbw.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_44_Why_Saving_Money_is_LOSING_-_The_Tr_22qHwhEbfbw.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:29:04"
+      "created_at": "2026-11-10T16:29:04",
+      "youtube_id": "P12ouoUROb0",
+      "youtube_url": "https://www.youtube.com/shorts/P12ouoUROb0",
+      "published_at": "2026-11-12T02:49:17.237256+05:30"
     },
     {
       "index": 45,
@@ -2049,6 +2052,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 21,
-  "posted_items": 35
+  "pending_items": 20,
+  "posted_items": 36
 }

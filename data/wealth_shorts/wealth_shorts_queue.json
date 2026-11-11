@@ -1345,10 +1345,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_43_How_To_Actually_Become_Wealthy_In_A_VdfMv1AdyUw.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_43_How_To_Actually_Become_Wealthy_In_A_VdfMv1AdyUw.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:28:55"
+      "created_at": "2026-11-10T16:28:55",
+      "youtube_id": "mYX--ARJl8Q",
+      "youtube_url": "https://www.youtube.com/shorts/mYX--ARJl8Q",
+      "published_at": "2026-11-11T23:32:00.668139+05:30"
     },
     {
       "index": 44,
@@ -2046,6 +2049,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 22,
-  "posted_items": 34
+  "pending_items": 21,
+  "posted_items": 35
 }

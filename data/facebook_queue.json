@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 36,
-  "pending_items": 4,
+  "posted_items": 37,
+  "pending_items": 3,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -625,12 +625,13 @@
       "caption": "Sheldon: 'I like the part where I talk. I do not like the part where the other man talks.' 💀\n\nWe all know someone with this exact conversation style 😂 Tag them below! 👇\n\n#TheBigBangTheory #SheldonCooper #AmyFarrahFowler #SitcomReels #JimParsons #Comedy",
       "scheduled_for": "2026-11-14 14:00",
       "facebook_scheduled_for": "2026-11-14 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1195470932835715",
+      "facebook_url": "https://www.facebook.com/reel/1195470932835715",
       "duration": 24.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-13T00:08:24.793347+05:30"
     },
     {
       "queue_index": 38,

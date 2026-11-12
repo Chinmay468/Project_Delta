@@ -1417,10 +1417,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_45_Are_you_FAKE_RICH__aIuzEPLYIg.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_45_Are_you_FAKE_RICH__aIuzEPLYIg.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:29:10"
+      "created_at": "2026-11-10T16:29:10",
+      "youtube_id": "vRqcK3P2bis",
+      "youtube_url": "https://www.youtube.com/shorts/vRqcK3P2bis",
+      "published_at": "2026-11-13T00:03:52.241818+05:30"
     },
     {
       "index": 46,
@@ -2052,6 +2055,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 20,
-  "posted_items": 36
+  "pending_items": 19,
+  "posted_items": 37
 }

@@ -1453,10 +1453,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_46_STOP_Climbing_the_Corporate_Ladder_5qlgSGIC23w.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_46_STOP_Climbing_the_Corporate_Ladder_5qlgSGIC23w.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:29:21"
+      "created_at": "2026-11-10T16:29:21",
+      "youtube_id": "LKPO224b_fo",
+      "youtube_url": "https://www.youtube.com/shorts/LKPO224b_fo",
+      "published_at": "2026-11-14T02:22:35.588174+05:30"
     },
     {
       "index": 47,
@@ -2055,6 +2058,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 19,
-  "posted_items": 37
+  "pending_items": 18,
+  "posted_items": 38
 }

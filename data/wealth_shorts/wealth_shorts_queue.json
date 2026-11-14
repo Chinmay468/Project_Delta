@@ -1489,10 +1489,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_47_Market_Crashes_Create_More_Milliona_DkfQEMwSov0.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_47_Market_Crashes_Create_More_Milliona_DkfQEMwSov0.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:29:29"
+      "created_at": "2026-11-10T16:29:29",
+      "youtube_id": "3ZqX6KtWMYk",
+      "youtube_url": "https://www.youtube.com/shorts/3ZqX6KtWMYk",
+      "published_at": "2026-11-15T00:34:50.713718+05:30"
     },
     {
       "index": 48,
@@ -2058,6 +2061,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 18,
-  "posted_items": 38
+  "pending_items": 17,
+  "posted_items": 39
 }

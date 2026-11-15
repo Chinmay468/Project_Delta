@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 40,
-  "posted_items": 39,
-  "pending_items": 1,
+  "posted_items": 40,
+  "pending_items": 0,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -679,12 +679,13 @@
       "caption": "'And a special hello to Leonard, who needs to be mentioned by name!' 💀 The gang never misses a chance to roast Leonard!\n\nWho gives the best roasts in The Big Bang Theory: Howard, Penny, or Sheldon? Settle it 👇\n\n#TheBigBangTheory #HowardWolowitz #LeonardHofstadter #Bernadette #SitcomVault #Comedy",
       "scheduled_for": "2026-11-17 14:00",
       "facebook_scheduled_for": "2026-11-17 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1125144327070177",
+      "facebook_url": "https://www.facebook.com/reel/1125144327070177",
       "duration": 25.0,
-      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog"
+      "mega_folder": "https://mega.nz/folder/21wRAJrB#f_uFSkjXcFbbOlBG2t3eog",
+      "facebook_posted_at": "2026-11-16T01:20:58.086028+05:30"
     }
   ]
 }

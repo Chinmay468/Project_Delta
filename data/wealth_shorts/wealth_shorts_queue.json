@@ -1561,10 +1561,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_49_How_Much_Money_Do_YOU_Need_to_RETIR_b2wmZh1SKbY.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_49_How_Much_Money_Do_YOU_Need_to_RETIR_b2wmZh1SKbY.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:29:53"
+      "created_at": "2026-11-10T16:29:53",
+      "youtube_id": "Z3trVOQAcWg",
+      "youtube_url": "https://www.youtube.com/shorts/Z3trVOQAcWg",
+      "published_at": "2026-11-17T02:09:44.511046+05:30"
     },
     {
       "index": 50,
@@ -2064,6 +2067,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 16,
-  "posted_items": 40
+  "pending_items": 15,
+  "posted_items": 41
 }

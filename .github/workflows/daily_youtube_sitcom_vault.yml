@@ -46,6 +46,13 @@ jobs:
           wget -q https://mega.nz/linux/repo/xUbuntu_22.04/amd64/megacmd-xUbuntu_22.04_amd64.deb
           sudo dpkg -i megacmd-xUbuntu_22.04_amd64.deb || sudo apt-get -f install -y -qq
 
+      - name: Download Sitcom Media Assets from GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p media_downloads
+          gh release download sitcom-vault-batch4 --dir media_downloads --pattern "*.mp4" --clobber || true
+
       - name: Publish Next Sitcom Vault Short
         env:
           YOUTUBE_TOKEN_SITCOM_VAULT: ${{ secrets.YOUTUBE_TOKEN_SITCOM_VAULT }}

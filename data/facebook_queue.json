@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 40,
-  "pending_items": 24,
+  "posted_items": 41,
+  "pending_items": 23,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -697,11 +697,12 @@
       "caption": "Sheldon and Amy's intimate birthday celebration gets completely derailed by unexpected visitors 💀\n\nWould you have forgiven Sheldon for this? Drop your thoughts 👇\n\n#TheBigBangTheory #SheldonCooper #AmyFarrahFowler #Shamy #SitcomVault #Comedy",
       "scheduled_for": "2026-11-16 14:00",
       "facebook_scheduled_for": "2026-11-16 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1932542428110130",
+      "facebook_url": "https://www.facebook.com/reel/1932542428110130",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-17T02:13:16.091069+05:30"
     },
     {
       "queue_index": 42,

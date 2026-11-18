@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 42,
-  "pending_items": 22,
+  "posted_items": 43,
+  "pending_items": 21,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -731,11 +731,12 @@
       "caption": "After years of waiting, Sheldon Cooper finally says the words Amy Farrah Fowler waited a lifetime to hear 🥺❤️\n\nIs this the top emotional moment in Big Bang Theory history? Vote below 👇\n\n#TheBigBangTheory #Shamy #SheldonAndAmy #ILoveYou #SitcomVault #WholesomeMoments",
       "scheduled_for": "2026-11-18 14:00",
       "facebook_scheduled_for": "2026-11-18 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1859661415370036",
+      "facebook_url": "https://www.facebook.com/reel/1859661415370036",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-19T00:34:46.533289+05:30"
     },
     {
       "queue_index": 44,

@@ -142,7 +142,14 @@ def main():
     creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
     yt = build("youtube", "v3", credentials=creds)
     ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]
-    print(f"🎉 Authenticated as: {ch['snippet']['title']} ({ch['snippet'].get('customUrl')})", flush=True)
+    ch_title = ch['snippet']['title']
+    ch_handle = ch['snippet'].get('customUrl', '')
+    print(f"🎉 Authenticated as: {ch_title} ({ch_handle})", flush=True)
+
+    if "asset" not in ch_title.lower():
+        print(f"\n❌ [ERROR] You authenticated as '{ch_title}' instead of 'The Asset Vault'!", flush=True)
+        print("Please restart authorization and make sure to select the Google account / channel for 'The Asset Vault (@theassetvault000)'.", flush=True)
+        sys.exit(1)
 
     # Sync token to GitHub Secrets for Actions runner
     try:

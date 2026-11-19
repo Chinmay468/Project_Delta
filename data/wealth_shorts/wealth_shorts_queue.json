@@ -1597,13 +1597,10 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_50_Asking_People_the_HARDEST_Financial_JDPzGxEWqMU.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_50_Asking_People_the_HARDEST_Financial_JDPzGxEWqMU.jpg",
       "duration": 30.0,
-      "status": "posted",
+      "status": "pending",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:30:14",
-      "youtube_id": "J3CvTdE2TDU",
-      "youtube_url": "https://www.youtube.com/shorts/J3CvTdE2TDU",
-      "published_at": "2026-11-19T12:52:21.153987+05:30"
+      "created_at": "2026-11-10T16:30:14"
     },
     {
       "index": 51,
@@ -2070,6 +2067,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 14,
-  "posted_items": 42
+  "pending_items": 15,
+  "posted_items": 41
 }

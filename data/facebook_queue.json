@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 43,
-  "pending_items": 21,
+  "posted_items": 44,
+  "pending_items": 20,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -748,11 +748,12 @@
       "caption": "Amy's reaction to Sheldon saying 'I love you' will never fail to make us cry 😭❤️\n\nShare this with someone who loves Shamy as much as we do! 👇\n\n#TheBigBangTheory #AmyFarrahFowler #SheldonCooper #SitcomReels #Romance #Comedy",
       "scheduled_for": "2026-11-19 14:00",
       "facebook_scheduled_for": "2026-11-19 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1118373877681185",
+      "facebook_url": "https://www.facebook.com/reel/1118373877681185",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-20T03:45:53.429995+05:30"
     },
     {
       "queue_index": 45,

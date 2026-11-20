@@ -1633,10 +1633,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_51_3_Tiers_of_Wealth_That_Change_Every_3wvK6e8pUWg.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_51_3_Tiers_of_Wealth_That_Change_Every_3wvK6e8pUWg.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:30:19"
+      "created_at": "2026-11-10T16:30:19",
+      "youtube_id": "Kb6tt6wQihY",
+      "youtube_url": "https://www.youtube.com/shorts/Kb6tt6wQihY",
+      "published_at": "2026-11-21T00:16:07.527607+05:30"
     },
     {
       "index": 52,
@@ -2070,6 +2073,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 14,
-  "posted_items": 42
+  "pending_items": 13,
+  "posted_items": 43
 }

@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 45,
-  "pending_items": 19,
+  "posted_items": 46,
+  "pending_items": 18,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -782,11 +782,12 @@
       "caption": "Sheldon asking the most inappropriate questions to an established scientific legend is vintage Cooper 😂\n\nWhat would you do if your friend embarrassed you like this? 👇\n\n#TheBigBangTheory #JimParsons #JohnnyGalecki #ComedyReels #SitcomVault",
       "scheduled_for": "2026-11-21 14:00",
       "facebook_scheduled_for": "2026-11-21 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1544484117489238",
+      "facebook_url": "https://www.facebook.com/reel/1544484117489238",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-22T02:07:27.583932+05:30"
     },
     {
       "queue_index": 47,

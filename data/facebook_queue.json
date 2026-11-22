@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 46,
-  "pending_items": 18,
+  "posted_items": 47,
+  "pending_items": 17,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -799,11 +799,12 @@
       "caption": "Sheldon hates Christmas obligations, but Amy Farrah Fowler figures out the one gift that cracks his emotional armor 😍🎁\n\nWho gave the best gifts across all 12 seasons of TBBT? 👇\n\n#TheBigBangTheory #ChristmasSpecial #SheldonCooper #AmyFarrahFowler #SitcomVault",
       "scheduled_for": "2026-11-22 14:00",
       "facebook_scheduled_for": "2026-11-22 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1516621143671546",
+      "facebook_url": "https://www.facebook.com/reel/1516621143671546",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-23T02:17:46.669649+05:30"
     },
     {
       "queue_index": 48,

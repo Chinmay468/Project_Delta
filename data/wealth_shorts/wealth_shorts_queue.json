@@ -1705,10 +1705,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_53_Once_You_Get_Money,_Upgrade_These_5_koHpeKPYeOg.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_53_Once_You_Get_Money,_Upgrade_These_5_koHpeKPYeOg.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:30:44"
+      "created_at": "2026-11-10T16:30:44",
+      "youtube_id": "5aMMr2PaL_g",
+      "youtube_url": "https://www.youtube.com/shorts/5aMMr2PaL_g",
+      "published_at": "2026-11-23T02:11:47.089459+05:30"
     },
     {
       "index": 56,
@@ -2076,6 +2079,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 12,
-  "posted_items": 44
+  "pending_items": 11,
+  "posted_items": 45
 }

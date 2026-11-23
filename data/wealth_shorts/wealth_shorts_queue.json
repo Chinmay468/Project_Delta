@@ -1741,10 +1741,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_56_How_U.S._Tax_Brackets_Actually_Work_WDXmW2Lt1_c.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_56_How_U.S._Tax_Brackets_Actually_Work_WDXmW2Lt1_c.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:31:34"
+      "created_at": "2026-11-10T16:31:34",
+      "youtube_id": "0UJl1Eq8xVY",
+      "youtube_url": "https://www.youtube.com/shorts/0UJl1Eq8xVY",
+      "published_at": "2026-11-24T03:41:59.095086+05:30"
     },
     {
       "index": 57,
@@ -2079,6 +2082,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 11,
-  "posted_items": 45
+  "pending_items": 10,
+  "posted_items": 46
 }

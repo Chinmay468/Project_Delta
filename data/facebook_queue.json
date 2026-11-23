@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 47,
-  "pending_items": 17,
+  "posted_items": 48,
+  "pending_items": 16,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -816,11 +816,12 @@
       "caption": "Sheldon's sincere gratitude when he receives something deeply meaningful is the sweetest thing in the world 🥺❤️\n\nAgree or disagree? Drop a comment below 👇\n\n#TheBigBangTheory #Shamy #SitcomReels #ChristmasVibes #FunnyMoments",
       "scheduled_for": "2026-11-23 14:00",
       "facebook_scheduled_for": "2026-11-23 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "2433635894107196",
+      "facebook_url": "https://www.facebook.com/reel/2433635894107196",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-24T03:46:32.297554+05:30"
     },
     {
       "queue_index": 49,

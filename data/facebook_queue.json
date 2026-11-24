@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 48,
-  "pending_items": 16,
+  "posted_items": 49,
+  "pending_items": 15,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -833,11 +833,12 @@
       "caption": "Leonard pushes for an honest answer from Sheldon and immediately regrets ever opening his mouth 💀\n\nRule #1 of living with Sheldon Cooper: Never ask for honesty 😂 Agree? 👇\n\n#TheBigBangTheory #LeonardHofstadter #SheldonCooper #RoommateAgreement #SitcomVault",
       "scheduled_for": "2026-11-24 14:00",
       "facebook_scheduled_for": "2026-11-24 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "2363861107704114",
+      "facebook_url": "https://www.facebook.com/reel/2363861107704114",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-25T05:02:27.962466+05:30"
     },
     {
       "queue_index": 50,

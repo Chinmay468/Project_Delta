@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 49,
-  "pending_items": 15,
+  "posted_items": 50,
+  "pending_items": 14,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -850,11 +850,12 @@
       "caption": "Leonard's endless patience with Sheldon deserves a Nobel Peace Prize on its own 😭\n\nCould you survive 1 month as Sheldon's roommate? Be honest 👇\n\n#TheBigBangTheory #JohnnyGalecki #JimParsons #SitcomReels #ComedyClips",
       "scheduled_for": "2026-11-25 14:00",
       "facebook_scheduled_for": "2026-11-25 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1568318111711784",
+      "facebook_url": "https://www.facebook.com/reel/1568318111711784",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-11-26T01:43:11.649493+05:30"
     },
     {
       "queue_index": 51,

@@ -1669,10 +1669,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_52_Only_Work_Part-Time_With_This_Retir_oXFyw1aACMc.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_52_Only_Work_Part-Time_With_This_Retir_oXFyw1aACMc.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:30:37"
+      "created_at": "2026-11-10T16:30:37",
+      "youtube_id": "EZn0rW6BK-I",
+      "youtube_url": "https://www.youtube.com/shorts/EZn0rW6BK-I",
+      "published_at": "2026-11-27T01:18:21.376696+05:30"
     },
     {
       "index": 53,
@@ -2073,6 +2076,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 13,
-  "posted_items": 43
+  "pending_items": 12,
+  "posted_items": 44
 }

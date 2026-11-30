@@ -63,6 +63,45 @@ def _get_ist_date_str(ts_val):
     except Exception:
         return ts_str[:10]
 
+def ensure_compatible_video(video_path: Path) -> Path:
+    """
+    Inspects video stream with ffprobe. If video codec is not H.264/AVC
+    or container needs faststart, transcodes to standard H.264 + AAC.
+    """
+    try:
+        probe_cmd = [
+            "ffprobe", "-v", "quiet", "-print_format", "json",
+            "-show_streams", str(video_path)
+        ]
+        res = subprocess.run(probe_cmd, capture_output=True, text=True, timeout=20)
+        if res.returncode == 0:
+            data = json.loads(res.stdout)
+            v_streams = [s for s in data.get("streams", []) if s.get("codec_type") == "video"]
+            if v_streams:
+                codec = v_streams[0].get("codec_name", "").lower()
+                if codec not in ("h264", "avc1"):
+                    out_path = video_path.parent / f"{video_path.stem}_transcoded_h264.mp4"
+                    if out_path.exists() and out_path.stat().st_size > 0:
+                        log(f"[TRANSCODE] Found existing transcoded H.264 file: {out_path.name}")
+                        return out_path
+                    log(f"[TRANSCODE] Video codec is '{codec}', which is not natively accepted by Meta Reels API. Transcoding to H.264...")
+                    trans_cmd = [
+                        "ffmpeg", "-y", "-i", str(video_path),
+                        "-c:v", "libx264", "-preset", "fast", "-crf", "26",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000",
+                        "-b:a", "128k", "-movflags", "+faststart", str(out_path)
+                    ]
+                    t_res = subprocess.run(trans_cmd, capture_output=True, text=True, timeout=300)
+                    if t_res.returncode == 0 and out_path.exists():
+                        log(f"[TRANSCODE] Successfully transcoded to H.264: {out_path.name} ({out_path.stat().st_size / (1024*1024):.2f} MB)")
+                        return out_path
+                    else:
+                        log(f"[WARN] Transcode failed: {t_res.stderr}")
+    except Exception as e:
+        log(f"[WARN] Codec verification check encountered note: {e}")
+    return video_path
+
+
 def log(msg: str):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
 
@@ -213,6 +252,7 @@ def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, ca
     3. GET /{container_id} (polls status until FINISHED)
     4. POST /media_publish (publishes creation_id) -> gets live Instagram media_id
     """
+    video_path = ensure_compatible_video(video_path)
     file_size = video_path.stat().st_size
     log(f"Publishing Reel to Instagram (@{ig_user_id}):")
     log(f"  File: {video_path.name} ({file_size / (1024*1024):.2f} MB)")
@@ -278,8 +318,10 @@ def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, ca
                 raise net_err
             time.sleep(3 * attempt)
 
-    if not upload_resp or upload_resp.status_code not in (200, 201):
-        raise RuntimeError(f"Binary transfer failed ({upload_resp.status_code if upload_resp else 'None'}): {upload_resp.text if upload_resp else 'No response'}")
+    if upload_resp is None or upload_resp.status_code not in (200, 201):
+        err_text = upload_resp.text if upload_resp is not None else "No response received"
+        code = upload_resp.status_code if upload_resp is not None else "None"
+        raise RuntimeError(f"Binary transfer failed ({code}): {err_text}")
 
     log("[GRAPH API] Binary upload accepted by Meta servers! Transcoding in progress...")
 

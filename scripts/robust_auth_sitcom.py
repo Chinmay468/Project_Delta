@@ -141,7 +141,14 @@ def main():
     creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
     yt = build("youtube", "v3", credentials=creds)
     ch = yt.channels().list(part="snippet", mine=True).execute()["items"][0]
-    print(f"🎉 Authenticated as: {ch['snippet']['title']} ({ch['snippet'].get('customUrl')})", flush=True)
+    ch_title = ch["snippet"]["title"]
+    print(f"🎉 Authenticated as: {ch_title} ({ch['snippet'].get('customUrl')})", flush=True)
+
+    if "sitcom" not in ch_title.lower():
+        print(f"\n❌ [ABORT] Authenticated channel '{ch_title}' is NOT Sitcom Vault Daily!", flush=True)
+        print("   Please re-run and select the 'Sitcom Vault Daily' brand channel in Google sign-in.", flush=True)
+        TOKEN_FILE.unlink(missing_ok=True)
+        sys.exit(1)
 
     # Sync token to GitHub Secrets for Actions runner
     try:

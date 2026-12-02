@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 56,
-  "pending_items": 8,
+  "posted_items": 57,
+  "pending_items": 7,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -952,11 +952,12 @@
       "caption": "Sheldon: 'I am sorry that you are incapable of grasping my genius.' Peak Cooper logic 😭\n\nWho in your life gives apologies just like Sheldon? Tag them! 👇\n\n#TheBigBangTheory #JimParsons #SitcomReels #FunnyMoments #Sitcoms",
       "scheduled_for": "2026-12-01 14:00",
       "facebook_scheduled_for": "2026-12-01 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "2167244823877252",
+      "facebook_url": "https://www.facebook.com/reel/2167244823877252",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-12-02T13:48:32.058427+05:30"
     },
     {
       "queue_index": 57,

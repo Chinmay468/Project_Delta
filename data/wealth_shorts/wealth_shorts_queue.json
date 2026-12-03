@@ -1885,10 +1885,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_60_Who_Can_Actually_Afford_a_Home_In_2_bR6FE79hU5A.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_60_Who_Can_Actually_Afford_a_Home_In_2_bR6FE79hU5A.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:32:00"
+      "created_at": "2026-11-10T16:32:00",
+      "youtube_id": "qtzPo0IjQY4",
+      "youtube_url": "https://www.youtube.com/shorts/qtzPo0IjQY4",
+      "published_at": "2026-12-04T00:06:55.398150+05:30"
     },
     {
       "index": 61,
@@ -2091,6 +2094,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 7,
-  "posted_items": 49
+  "pending_items": 6,
+  "posted_items": 50
 }

@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 58,
-  "pending_items": 6,
+  "posted_items": 59,
+  "pending_items": 5,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -1003,11 +1003,12 @@
       "caption": "Beverly Hofstadter visits and immediately psychoanalyzes Leonard and Penny's relationship with zero mercy 💀\n\nIs Christine Baranski as Beverly Hofstadter the greatest guest star on TBBT? Vote below 👇\n\n#TheBigBangTheory #BeverlyHofstadter #LeonardAndPenny #SitcomVault #ComedyClips",
       "scheduled_for": "2026-12-04 14:00",
       "facebook_scheduled_for": "2026-12-04 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "2711717652934164",
+      "facebook_url": "https://www.facebook.com/reel/2711717652934164",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-12-05T01:01:20.199086+05:30"
     },
     {
       "queue_index": 60,

@@ -1921,10 +1921,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_61_What_No_One_Tells_You_About_Hitting_d7z2igfOkVQ.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_61_What_No_One_Tells_You_About_Hitting_d7z2igfOkVQ.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:32:07"
+      "created_at": "2026-11-10T16:32:07",
+      "youtube_id": "FBHkEAwWBDc",
+      "youtube_url": "https://www.youtube.com/shorts/FBHkEAwWBDc",
+      "published_at": "2026-12-05T00:54:53.094948+05:30"
     },
     {
       "index": 62,
@@ -2094,6 +2097,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 6,
-  "posted_items": 50
+  "pending_items": 5,
+  "posted_items": 51
 }

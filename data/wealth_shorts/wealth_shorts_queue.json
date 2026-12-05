@@ -1957,10 +1957,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_62_Never_Keep_This_Much_in_Your_Emerge_B_MDCXsOLwM.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_62_Never_Keep_This_Much_in_Your_Emerge_B_MDCXsOLwM.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:32:15"
+      "created_at": "2026-11-10T16:32:15",
+      "youtube_id": "gjXwa9K_UMU",
+      "youtube_url": "https://www.youtube.com/shorts/gjXwa9K_UMU",
+      "published_at": "2026-12-06T00:24:56.330480+05:30"
     },
     {
       "index": 63,
@@ -2097,6 +2100,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 5,
-  "posted_items": 51
+  "pending_items": 4,
+  "posted_items": 52
 }

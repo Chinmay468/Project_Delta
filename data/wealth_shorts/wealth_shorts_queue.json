@@ -2029,10 +2029,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_64_Every_Time_You_Make_More_Money,_Do_sV4qd5XC6Vs.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_64_Every_Time_You_Make_More_Money,_Do_sV4qd5XC6Vs.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:32:26"
+      "created_at": "2026-11-10T16:32:26",
+      "youtube_id": "RAYIs5v-vc0",
+      "youtube_url": "https://www.youtube.com/shorts/RAYIs5v-vc0",
+      "published_at": "2026-12-08T05:29:50.117121+05:30"
     },
     {
       "index": 65,
@@ -2103,6 +2106,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 3,
-  "posted_items": 53
+  "pending_items": 2,
+  "posted_items": 54
 }

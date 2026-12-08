@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 61,
-  "pending_items": 3,
+  "posted_items": 62,
+  "pending_items": 2,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -1054,11 +1054,12 @@
       "caption": "The deadpan delivery of Bob Newhart contrasting with Sheldon's hyperactive neurotic energy is television history 💀\n\nDrop a ❤️ for the legendary Bob Newhart! 👇\n\n#TheBigBangTheory #BobNewhart #JimParsons #SitcomReels #ComedyGold",
       "scheduled_for": "2026-12-07 14:00",
       "facebook_scheduled_for": "2026-12-07 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "2994313527634091",
+      "facebook_url": "https://www.facebook.com/reel/2994313527634091",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-12-08T05:35:33.948148+05:30"
     },
     {
       "queue_index": 63,

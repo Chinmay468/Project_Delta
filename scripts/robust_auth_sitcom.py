@@ -164,6 +164,10 @@ def main():
     except Exception as e:
         print(f"[WARN] Failed to sync secret to GitHub CLI: {e}", flush=True)
 
+    # Sync local queue with remote before publishing to prevent stale-queue duplicates
+    print("\n[+] Syncing latest queue from origin/main...", flush=True)
+    subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(ROOT_DIR), check=False)
+
     # Proceed to publish next pending item for sitcom_vault
     print("\n[+] Proceeding to publish today's pending Sitcom Vault Short...", flush=True)
     pub_proc = subprocess.run(

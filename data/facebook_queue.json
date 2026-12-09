@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 62,
-  "pending_items": 2,
+  "posted_items": 63,
+  "pending_items": 1,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -1071,11 +1071,12 @@
       "caption": "Someone else gets academic recognition and Sheldon Cooper physically cannot stop his eye from twitching with jealousy 😭\n\nSheldon's ego vs reality is the greatest rivalry in sitcom history 😂 Agree? 👇\n\n#TheBigBangTheory #SheldonCooper #JealousSheldon #SitcomVault #ComedyClips",
       "scheduled_for": "2026-12-08 14:00",
       "facebook_scheduled_for": "2026-12-08 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1645282177635086",
+      "facebook_url": "https://www.facebook.com/reel/1645282177635086",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-12-09T06:22:53.125315+05:30"
     },
     {
       "queue_index": 64,

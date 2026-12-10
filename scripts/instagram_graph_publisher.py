@@ -87,9 +87,12 @@ def ensure_compatible_video(video_path: Path) -> Path:
                     log(f"[TRANSCODE] Video codec is '{codec}', which is not natively accepted by Meta Reels API. Transcoding to H.264...")
                     trans_cmd = [
                         "ffmpeg", "-y", "-i", str(video_path),
-                        "-c:v", "libx264", "-preset", "fast", "-crf", "26",
-                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-ar", "48000",
-                        "-b:a", "128k", "-movflags", "+faststart", str(out_path)
+                        "-map", "0:v:0", "-map", "0:a:0?",
+                        "-c:v", "libx264", "-preset", "fast",
+                        "-crf", "27", "-maxrate", "950k", "-bufsize", "1900k",
+                        "-r", "30", "-g", "60", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-ar", "48000", "-b:a", "128k",
+                        "-shortest", "-movflags", "+faststart", str(out_path)
                     ]
                     t_res = subprocess.run(trans_cmd, capture_output=True, text=True, timeout=300)
                     if t_res.returncode == 0 and out_path.exists():
@@ -269,59 +272,63 @@ def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, ca
         log(f"[DRY RUN SUCCESS] Verified Instagram account @{test_data.get('username', ig_user_id)}! Ready to post.")
         return {"media_id": "DRY_RUN_ID", "url": "https://www.instagram.com/reel/dry_run", "status": "simulated"}
 
-    # PHASE 1: Initialize Resumable Container Session
-    log("[GRAPH API] Phase 1: Requesting upload session from Meta Reels API...")
-    init_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{ig_user_id}/media"
-    init_payload = {
-        "media_type": "REELS",
-        "upload_type": "resumable",
-        "caption": caption,
-        "share_to_feed": "true",
-        "access_token": token
-    }
-
-    init_resp = requests.post(init_url, data=init_payload, timeout=30)
-    init_data = init_resp.json()
-
-    if init_resp.status_code != 200 or "id" not in init_data:
-        err = init_data.get("error", {}).get("message", init_resp.text)
-        raise RuntimeError(f"Container initialization failed ({init_resp.status_code}): {err}")
-
-    container_id = init_data["id"]
-    upload_uri = init_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH_API_VERSION}/{container_id}"
-    log(f"[GRAPH API] Container created! Container ID: {container_id}")
-
-    # PHASE 2: Upload Video Binary Bytes
-    log(f"[GRAPH API] Phase 2: Uploading {file_size / (1024*1024):.2f} MB binary payload to {upload_uri}...")
-    upload_headers = {
-        "Authorization": f"OAuth {token}",
-        "offset": "0",
-        "file_size": str(file_size),
-        "Content-Type": "application/octet-stream",
-        "Content-Length": str(file_size)
-    }
-
+    # PHASE 1 & 2: Initialize Resumable Container Session + Upload Video Binary Bytes
+    # Creating a fresh container on retry prevents poisoned/wedged Meta upload sessions.
     with open(video_path, "rb") as vf:
         video_bytes = vf.read()
 
+    container_id = None
     upload_resp = None
+    last_err = None
+
     for attempt in range(1, 4):
         try:
+            log(f"[GRAPH API] Phase 1 (Attempt {attempt}/3): Requesting upload session from Meta Reels API...")
+            init_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{ig_user_id}/media"
+            init_payload = {
+                "media_type": "REELS",
+                "upload_type": "resumable",
+                "caption": caption,
+                "share_to_feed": "true",
+                "access_token": token
+            }
+
+            init_resp = requests.post(init_url, data=init_payload, timeout=30)
+            init_data = init_resp.json()
+
+            if init_resp.status_code != 200 or "id" not in init_data:
+                err = init_data.get("error", {}).get("message", init_resp.text)
+                raise RuntimeError(f"Container initialization failed ({init_resp.status_code}): {err}")
+
+            container_id = init_data["id"]
+            upload_uri = init_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH_API_VERSION}/{container_id}"
+            log(f"[GRAPH API] Container created! Container ID: {container_id}")
+
+            log(f"[GRAPH API] Phase 2 (Attempt {attempt}/3): Uploading {file_size / (1024*1024):.2f} MB binary payload to {upload_uri}...")
+            upload_headers = {
+                "Authorization": f"OAuth {token}",
+                "offset": "0",
+                "file_size": str(file_size),
+                "Content-Type": "application/octet-stream",
+                "Content-Length": str(file_size)
+            }
+
             upload_resp = requests.post(upload_uri, headers=upload_headers, data=video_bytes, timeout=180)
             if upload_resp.status_code in (200, 201):
                 break
+            last_err = f"Binary transfer failed ({upload_resp.status_code}): {upload_resp.text}"
             log(f"[WARN] Upload attempt {attempt} returned {upload_resp.status_code}: {upload_resp.text}")
-            time.sleep(3 * attempt)
+            upload_resp = None
         except Exception as net_err:
-            log(f"[WARN] Upload attempt {attempt} network exception: {net_err}")
-            if attempt == 3:
-                raise net_err
-            time.sleep(3 * attempt)
+            last_err = str(net_err)
+            log(f"[WARN] Upload attempt {attempt} exception: {net_err}")
+            upload_resp = None
+
+        if attempt < 3:
+            time.sleep(5 * attempt)
 
     if upload_resp is None or upload_resp.status_code not in (200, 201):
-        err_text = upload_resp.text if upload_resp is not None else "No response received"
-        code = upload_resp.status_code if upload_resp is not None else "None"
-        raise RuntimeError(f"Binary transfer failed ({code}): {err_text}")
+        raise RuntimeError(last_err or "Binary transfer failed: No response received")
 
     log("[GRAPH API] Binary upload accepted by Meta servers! Transcoding in progress...")
 

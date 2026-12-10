@@ -1795,14 +1795,17 @@
       "instagram_url": null,
       "posted_at": null,
       "facebook_scheduled_for": "2026-12-08 14:00",
-      "facebook_status": "pending",
+      "facebook_status": "posted",
       "youtube_title": "Sheldon Can't Hide His Extreme Jealousy 😂",
       "format_version": "v2",
       "hook_text": null,
       "first_comment": "Sheldon's twitching eye when he's jealous is elite physical acting 😂",
       "trim_start": null,
       "trim_end": null,
-      "duration": 70.0
+      "duration": 70.0,
+      "facebook_video_id": "1166112092673222",
+      "facebook_url": "https://www.facebook.com/reel/1166112092673222",
+      "facebook_posted_at": "2026-12-10T10:36:24.494942+05:30"
     },
     {
       "queue_index": 69,

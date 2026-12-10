@@ -3,8 +3,8 @@
   "page_name": "Sitcom Vault",
   "page_id": "1304317289439428",
   "total_items": 64,
-  "posted_items": 63,
-  "pending_items": 1,
+  "posted_items": 64,
+  "pending_items": 0,
   "posting_time": "14:00 IST (08:30 UTC)",
   "queue": [
     {
@@ -1088,11 +1088,12 @@
       "caption": "Sheldon trying to convince everyone that his work is 1000x more important will never not be funny 💀\n\nWhat's your all-time favorite Sheldon meltdown? Let us know below 👇\n\n#TheBigBangTheory #JimParsons #SitcomReels #FunnyMoments #Sitcoms",
       "scheduled_for": "2026-12-09 14:00",
       "facebook_scheduled_for": "2026-12-09 14:00",
-      "status": "approved_for_publishing",
-      "facebook_status": "pending",
-      "facebook_video_id": null,
-      "facebook_url": null,
-      "duration": 70.0
+      "status": "posted",
+      "facebook_status": "posted",
+      "facebook_video_id": "1170264568723554",
+      "facebook_url": "https://www.facebook.com/reel/1170264568723554",
+      "duration": 70.0,
+      "facebook_posted_at": "2026-12-10T10:18:56.941514+05:30"
     }
   ]
 }

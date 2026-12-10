@@ -2101,14 +2101,17 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_66_The_Crossover_Point_Milestone._Are_oJVLDmLLtto.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_66_The_Crossover_Point_Milestone._Are_oJVLDmLLtto.jpg",
       "duration": 30.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-11-10T16:32:44"
+      "created_at": "2026-11-10T16:32:44",
+      "youtube_id": "pnqRENeA-Eg",
+      "youtube_url": "https://www.youtube.com/shorts/pnqRENeA-Eg",
+      "published_at": "2026-12-10T06:35:19.424979+05:30"
     }
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 23,
-  "pending_items": 1,
-  "posted_items": 55
+  "pending_items": 0,
+  "posted_items": 56
 }

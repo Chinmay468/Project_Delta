@@ -102,31 +102,12 @@ jobs:
             fi
           fi
 
-      - name: Post Reel to Facebook Page
-        continue-on-error: true
-        env:
-          FB_PAGE_ID: "1304317289439428"
-          FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          if [ -n "${{ inputs.post_index }}" ]; then
-            echo "[RUN] Posting Reel #${{ inputs.post_index }} directly to Facebook Page 'Sitcom Vault'..."
-            python scripts/facebook_reels_uploader.py --post-index "${{ inputs.post_index }}" || echo "[FB] Facebook upload step finished with status note."
-          elif [ "${{ inputs.dry_run }}" = "true" ]; then
-            echo "[RUN] Running Facebook status check mode..."
-            python scripts/facebook_reels_uploader.py --status || echo "[FB] Facebook status check finished."
-          else
-            echo "[RUN] Posting next scheduled Reel directly to Facebook Page 'Sitcom Vault'..."
-            python scripts/facebook_reels_uploader.py --post-next || echo "[FB] Facebook upload step finished with status note."
-          fi
-
       - name: Commit and Push Updated Queue
         if: always() && !inputs.dry_run
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Actions Bot"
-          git add data/instagram_queue.json data/facebook_queue.json
+          git add data/instagram_queue.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: record posted reel in queue [skip ci]" && git push)
 
       - name: Clean up temporary media

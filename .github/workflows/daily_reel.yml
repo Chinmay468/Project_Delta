@@ -62,12 +62,13 @@ jobs:
           echo "[MEGA] Download completed. Inspecting files:"
           find ./media_downloads -maxdepth 2 -type f | head -n 30
 
-      - name: Download Sitcom Batch 4 Assets from GitHub Release
+      - name: Download Sitcom Batch 4 & 5 Assets from GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p media_downloads
           gh release download sitcom-vault-batch4 --dir media_downloads --pattern "*.mp4" --clobber || true
+          gh release download sitcom-vault-batch5 --dir media_downloads --pattern "*.mp4" --clobber || true
 
       - name: Post Next Scheduled Reel
         continue-on-error: true

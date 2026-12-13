@@ -52,6 +52,7 @@ jobs:
         run: |
           mkdir -p media_downloads/the_asset_vault
           gh release download asset-vault-batch2 --dir media_downloads/the_asset_vault --pattern "*.mp4" --clobber || true
+          gh release download asset-vault-batch3 --dir media_downloads/the_asset_vault --pattern "*.mp4" --clobber || true
 
       - name: Publish Next Asset Vault Short
         env:

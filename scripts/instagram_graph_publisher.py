@@ -211,6 +211,19 @@ def download_from_mega(mega_folder: str, filename: str, download_dir: Path, item
         target_path = download_dir / clean_name
         if target_path.exists() and target_path.stat().st_size > 0:
             return target_path
+        dot_name = clean_name.replace(" ", ".")
+        for cand_name in (clean_name, dot_name):
+            matched_pre = [p for p in download_dir.rglob("*") if p.is_file() and p.name == cand_name and p.stat().st_size > 0]
+            if matched_pre:
+                log(f"Using pre-downloaded file: {matched_pre[0]}")
+                return matched_pre[0]
+
+    if item and item.get("id"):
+        item_id = str(item["id"])
+        matched_id = [p for p in download_dir.rglob("*.mp4") if p.is_file() and p.name.startswith(item_id) and p.stat().st_size > 0]
+        if matched_id:
+            log(f"Using pre-downloaded file (id match): {matched_id[0]}")
+            return matched_id[0]
 
     # Try downloading from MEGA in GitHub Actions
     if mega_folder:

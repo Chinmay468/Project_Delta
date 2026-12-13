@@ -58,7 +58,7 @@ CHANNEL_CONFIGS = {
         "token_env": "YOUTUBE_TOKEN_SITCOM_VAULT",
         "local_token": CONFIG_DIR / "token_sitcom.json",
         "mega_folder": "https://mega.nz/folder/egwTiY4L#4K5dT03RmF_5KkU8mgFU-g",
-        "local_media_dirs": [ROOT / "cloud_upload_3weeks_sitcom", ROOT / "cloud_upload_4parts", ROOT / "cloud_upload_batch3_james_earl_jones", Path(r"D:\Media\shorts\optimized"), Path(r"D:\Media\shorts\diepvo8265_reels"), Path(r"D:\Media\shorts\himym")]
+        "local_media_dirs": [ROOT / "cloud_upload_3weeks_sitcom", ROOT / "cloud_upload_4parts", ROOT / "cloud_upload_batch3_james_earl_jones", Path(r"D:\Media\shorts\optimized"), Path(r"D:\Media\shorts\sitcom_batch5"), Path(r"D:\Media\shorts\diepvo8265_reels"), Path(r"D:\Media\shorts\himym")]
     }
 }
 
@@ -162,10 +162,19 @@ def download_from_mega(mega_folder, filename, download_dir, item=None, cfg=None)
         if target_path.exists() and target_path.stat().st_size > 0:
             log(f"File already downloaded: {target_path} ({target_path.stat().st_size / (1024*1024):.2f} MB)")
             return target_path
-        matched_pre = [p for p in download_dir.rglob("*") if p.is_file() and p.name == clean_name and p.stat().st_size > 0]
-        if matched_pre:
-            log(f"File already present in media_downloads subfolder: {matched_pre[0]} ({matched_pre[0].stat().st_size / (1024*1024):.2f} MB)")
-            return matched_pre[0]
+        dot_name = clean_name.replace(" ", ".")
+        for cand_name in (clean_name, dot_name):
+            matched_pre = [p for p in download_dir.rglob("*") if p.is_file() and p.name == cand_name and p.stat().st_size > 0]
+            if matched_pre:
+                log(f"File already present in media_downloads subfolder: {matched_pre[0]} ({matched_pre[0].stat().st_size / (1024*1024):.2f} MB)")
+                return matched_pre[0]
+
+    if item and item.get("id"):
+        item_id = str(item["id"])
+        matched_id = [p for p in download_dir.rglob("*.mp4") if p.is_file() and p.name.startswith(item_id) and p.stat().st_size > 0]
+        if matched_id:
+            log(f"File already present in media_downloads (exact id match): {matched_id[0]}")
+            return matched_id[0]
 
     if item:
         vid_id = item.get("id", "").replace("asset_vault_", "")
@@ -279,11 +288,13 @@ def clean_youtube_metadata(item, cfg):
 
     if cfg["name"] == "Sitcom Vault Daily":
         desc_hook = cleaned_title.replace("#Shorts", "").strip()
+        first_para = raw_desc.split("\n\n")[0].strip() if raw_desc else ""
+        first_para = re.sub(r'#\S+', '', first_para).strip()
+        lead = f"{desc_hook}\n\n{first_para}" if (first_para and first_para.lower() != desc_hook.lower()) else desc_hook
         clean_desc = (
-            f"{desc_hook}\n\n"
-            "Classic comedy gold from The Big Bang Theory! Nobody delivers punchlines like Sheldon Cooper.\n\n"
-            "🔔 Subscribe to @SitcomVaultDaily for daily comedy sitcom shorts & funny TV moments!\n"
-            "💬 Which sitcom scene should we feature next? Drop a comment below!\n\n"
+            f"{lead}\n\n"
+            "🔔 Subscribe to @SitcomVaultDaily for daily Big Bang Theory & sitcom comedy clips!\n"
+            "💬 Which scene should we feature next? Drop a comment below!\n\n"
             "#Shorts #TheBigBangTheory #TBBT #SheldonCooper #Sitcom #Comedy #FunnyMoments"
         )
         tags = [
@@ -309,11 +320,12 @@ def clean_youtube_metadata(item, cfg):
         else:
             cleaned_title = hook_title
 
+        first_para = raw_desc.split("\n\n")[0].strip() if raw_desc else ""
+        first_para = re.sub(r'#\S+', '', first_para).strip()
+        lead = f"{hook_title} — {first_para}" if (first_para and first_para.lower() != hook_title.lower() and not first_para.lower().startswith("daily financial wisdom")) else hook_title
         clean_desc = (
-            f"{hook_title}\n\n"
-            "Daily financial wisdom, wealth-building strategies, and success mindsets.\n\n"
-            "💰 The Asset Vault — daily wealth-building strategies, investing insights, and financial mindset.\n"
-            "🔔 Subscribe to @theassetvault000 for daily wealth & financial freedom lessons!\n"
+            f"{lead}\n\n"
+            "💰 Subscribe to @theassetvault000 to build your asset base faster with daily wealth & investing math.\n"
             "💬 What is your #1 money rule? Let us know below!\n\n"
             "#Shorts #Finance #Wealth #Money #Investing #Business #Success #FinancialFreedom"
         )

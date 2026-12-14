@@ -2173,10 +2173,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_68_What_Happens_When_Your_Money_Sits_D_mY62iV6q5as.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_68_What_Happens_When_Your_Money_Sits_D_mY62iV6q5as.jpg",
       "duration": 31.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-12-13T13:37:10"
+      "created_at": "2026-12-13T13:37:10",
+      "youtube_id": "yGWHmlekwXc",
+      "youtube_url": "https://www.youtube.com/shorts/yGWHmlekwXc",
+      "published_at": "2026-12-14T07:39:41.595934+05:30"
     },
     {
       "index": 69,
@@ -3039,6 +3042,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 28,
-  "pending_items": 27,
-  "posted_items": 57
+  "pending_items": 26,
+  "posted_items": 58
 }

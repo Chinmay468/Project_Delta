@@ -2245,10 +2245,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_70_Why_You_Have_No_Idea_Where_Your_Mon_kgqgjGxr9Z4.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_70_Why_You_Have_No_Idea_Where_Your_Mon_kgqgjGxr9Z4.jpg",
       "duration": 31.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-12-13T13:37:50"
+      "created_at": "2026-12-13T13:37:50",
+      "youtube_id": "ZBzDFl8mVQk",
+      "youtube_url": "https://www.youtube.com/shorts/ZBzDFl8mVQk",
+      "published_at": "2026-12-16T10:21:27.206657+05:30"
     },
     {
       "index": 71,
@@ -3045,6 +3048,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 28,
-  "pending_items": 25,
-  "posted_items": 59
+  "pending_items": 24,
+  "posted_items": 60
 }

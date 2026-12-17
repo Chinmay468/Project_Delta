@@ -1823,7 +1823,10 @@
       "duration": 70.0,
       "facebook_video_id": "1166112092673222",
       "facebook_url": "https://www.facebook.com/reel/1166112092673222",
-      "facebook_posted_at": "2026-12-10T10:36:24.494942+05:30"
+      "facebook_posted_at": "2026-12-10T10:36:24.494942+05:30",
+      "youtube_id": "EC7M2yocayY",
+      "youtube_url": "https://www.youtube.com/shorts/EC7M2yocayY",
+      "published_at": "2026-12-18T00:40:34.256686+05:30"
     },
     {
       "queue_index": 69,

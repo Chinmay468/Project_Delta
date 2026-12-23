@@ -2461,10 +2461,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_76_Why_You_Should_NEVER_Use_a_Credit_C_K2atMPgZxw4.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_76_Why_You_Should_NEVER_Use_a_Credit_C_K2atMPgZxw4.jpg",
       "duration": 22.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-12-13T13:39:06"
+      "created_at": "2026-12-13T13:39:06",
+      "youtube_id": "BAckqLM5lKE",
+      "youtube_url": "https://www.youtube.com/shorts/BAckqLM5lKE",
+      "published_at": "2026-12-24T01:25:13.348339+05:30"
     },
     {
       "index": 77,
@@ -3063,6 +3066,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 28,
-  "pending_items": 19,
-  "posted_items": 65
+  "pending_items": 18,
+  "posted_items": 66
 }

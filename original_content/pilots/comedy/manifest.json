@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "episode_id": "sv-comedy-001",
+  "channel": "sitcom_vault",
+  "handle": "@sitcomvaultdaily",
+  "format": "long_form",
+  "metadata": {
+    "title": "Why Overthinking Makes Sitcom Jokes Work",
+    "description": "An original comedy-writing breakdown using a fictional restaurant decision. We explain competing goals, escalating rules and contrasting reactions without showing any TV footage or reproducing dialogue.",
+    "tags": [
+      "Comedy writing",
+      "Sitcom analysis",
+      "Original animation",
+      "Storytelling"
+    ],
+    "made_for_kids": false,
+    "ai_disclosure_required": null,
+    "upload_ai_setting": null
+  },
+  "editorial": {
+    "question": "Why does a character overthinking a tiny choice become funny?",
+    "audience_value": "Learn how comedy can arise naturally from conflicting goals and reactions.",
+    "original_approach": "A new hypothetical restaurant scenario and abstract original figures, no episode re-enactment or celebrity imitation.",
+    "claims": [
+      {
+        "kind": "hypothetical",
+        "statement": "Invented two-roommate restaurant choice illustrates competing definitions of success."
+      },
+      {
+        "kind": "analysis",
+        "statement": "Escalation, unexpected pattern changes and contrasting reactions can amplify comedy; presented as editorial interpretation, not an empirical claim."
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "script",
+      "path": "script.md",
+      "origin": "original_generated",
+      "evidence": "Original project-specific draft authored for this campaign; retain revision and owner review.",
+      "contains_third_party_clips": false
+    },
+    {
+      "role": "storyboard",
+      "path": "storyboard.md",
+      "origin": "original_generated",
+      "evidence": "Original project-specific draft authored for this campaign; retain revision and owner review.",
+      "contains_third_party_clips": false
+    }
+  ],
+  "review": {},
+  "approval": null
+}

@@ -19,7 +19,7 @@ from datetime import datetime, date, timedelta, timezone
 from pathlib import Path
 
 # Force UTF-8 on Windows console for emoji support
-if sys.platform == "win32":
+if __name__ == "__main__" and sys.platform == "win32":
     import io
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace", line_buffering=True)
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace", line_buffering=True)
@@ -30,6 +30,11 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 from googleapiclient.errors import HttpError
+
+try:
+    from .youtube_legacy_guard import require_legacy_youtube_allowed
+except ImportError:  # direct script invocation
+    from youtube_legacy_guard import require_legacy_youtube_allowed
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
@@ -251,6 +256,7 @@ def upload_next_short(schedule_release=False, slot_index=None):
     If schedule_release is True, sets publishAt to the scheduled datetime (video remains private until then).
     If False, publishes immediately as public.
     """
+    require_legacy_youtube_allowed("sitcom_vault")
     if not QUEUE_FILE.exists():
         init_or_load_queue()
 
@@ -357,6 +363,7 @@ def setup_windows_task(run_time: str = "18:00"):
     Sets up a Windows Task Scheduler task that runs the daily upload script
     automatically every day at run_time (e.g. 18:00).
     """
+    require_legacy_youtube_allowed("sitcom_vault")
     task_name = "DailyYouTubeShortsUpload"
     python_exe = sys.executable
     script_path = str(Path(__file__).resolve())

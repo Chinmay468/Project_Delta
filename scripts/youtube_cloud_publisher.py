@@ -21,6 +21,12 @@ from google.auth.transport.requests import Request
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
 
+# Keep the rights-review decision independent of OAuth and upload logic.
+try:
+    from .youtube_legacy_guard import is_legacy_youtube_blocked, require_legacy_youtube_allowed
+except ImportError:  # direct script invocation
+    from youtube_legacy_guard import is_legacy_youtube_blocked, require_legacy_youtube_allowed
+
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 DATA_DIR = ROOT / "data"
@@ -342,6 +348,7 @@ def clean_youtube_metadata(item, cfg):
     return cleaned_title[:100], clean_desc, tags
 
 def upload_short(youtube, video_path, item, cfg, dry_run=False):
+    require_legacy_youtube_allowed(cfg.get("handle"))
     title, description, tags = clean_youtube_metadata(item, cfg)
     log(f"Preparing upload for YouTube:")
     log(f"  Optimized Title: {title}")
@@ -443,6 +450,15 @@ def main():
     args = parser.parse_args()
 
     cfg = CHANNEL_CONFIGS[args.channel]
+
+    # Stop before credentials, remote downloads, deletion or any upload, even
+    # with --force or --dry-run. Status-only inspection remains available.
+    if is_legacy_youtube_blocked(args.channel) and (
+        args.post_next or args.dry_run or args.delete_scheduled
+    ):
+        log("[ORIGINAL CONTENT HOLD] Legacy YouTube mutation/download blocked. "
+            "See docs/YOUTUBE_MONETIZATION_PLAN.md.")
+        sys.exit(2)
 
     if args.delete_scheduled:
         creds = get_credentials(cfg)

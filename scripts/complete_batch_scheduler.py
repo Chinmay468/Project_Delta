@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Force UTF-8 stdout
-if sys.platform == "win32":
+if __name__ == "__main__" and sys.platform == "win32":
     sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace", line_buffering=True)
     sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace", line_buffering=True)
 
@@ -24,6 +24,11 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 from googleapiclient.http import MediaFileUpload
+
+try:
+    from .youtube_legacy_guard import require_legacy_youtube_allowed
+except ImportError:  # direct script invocation
+    from youtube_legacy_guard import require_legacy_youtube_allowed
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -61,6 +66,7 @@ def get_authenticated_service():
 
 def schedule_all_asset_vault_shorts(start_days_from_now: int = 1, daily_hour_utc: int = 21):
     """Uploads and schedules all ready videos in the queue."""
+    require_legacy_youtube_allowed("asset_vault")
     if not QUEUE_FILE.exists():
         print(f"❌ Queue file not found: {QUEUE_FILE}")
         return

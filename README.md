@@ -1,5 +1,7 @@
 # Sitcom Vault Daily — Autonomous Instagram Reels & Shorts Pipeline
 
+> **Original-content transition for The Asset Vault and Sitcom Vault Daily.** The legacy YouTube workflows for these channels run read-only queue reviews on manual dispatch. Use the [monetization plan](docs/YOUTUBE_MONETIZATION_PLAN.md) and [offline preflight](original_content/README.md) to prepare original episodes.
+
 An end-to-end, fully automated video ingestion, processing, and publishing pipeline for **Instagram Reels** and **vertical Shorts**. 
 
 Designed for high-throughput, multi-show sitcom syndication (The Big Bang Theory, How I Met Your Mother) with strict sequence preservation, Meta 90-second compliance splitting, automated thumbnail generation, and a resilient background scheduler with **missed-task catch-up** and **browser session auto-healing**.

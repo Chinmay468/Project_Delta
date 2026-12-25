@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "episode_id": "av-nokia-001",
+  "channel": "asset_vault",
+  "handle": "@theassetvault000",
+  "format": "long_form",
+  "metadata": {
+    "title": "Why Nokia Lost Its Phone Business",
+    "description": "A focused business-history explanation of Nokia’s mobile-device lead, its platform strategy and its devices-business sale. Sources:\nhttps://www.nokia.com/system/files/files/q4-2007-earnings-release-pdf.pdf\nhttps://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html\nhttps://www.nokia.com/system/files/files/form20-f-08-pdf.pdf\nhttps://www.nokia.com/system/files/files/04-11022011-nokia-outlines-new-strategy-introduces-new-leadership-operational-structure-pdf.pdf\nhttps://news.microsoft.com/source/2013/09/03/microsoft-to-acquire-nokias-devices-services-business-license-nokias-patents-and-mapping-services\nhttps://www.nokia.com/newsroom/nokia-completes-sale-of-substantially-all-of-its-devices--services-business-to-microsoft/",
+    "tags": [
+      "Nokia",
+      "Business history",
+      "Mobile phones",
+      "Business strategy"
+    ],
+    "made_for_kids": false,
+    "ai_disclosure_required": null,
+    "upload_ai_setting": null
+  },
+  "editorial": {
+    "question": "How did the basis of competition change while Nokia led the mobile-device market?",
+    "audience_value": "Understand platforms, not investment picks.",
+    "original_approach": "Original explanatory narration and motion-graphic ecosystem diagram with dated public company evidence.",
+    "claims": [
+      {
+        "kind": "fact",
+        "statement": "Nokia reported 437 million mobile devices and estimated 38% of global mobile-device volume in fiscal 2007.",
+        "source_url": "https://www.nokia.com/system/files/files/q4-2007-earnings-release-pdf.pdf",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "kind": "fact",
+        "statement": "Apple introduced the iPhone on 9 January 2007.",
+        "source_url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "kind": "fact",
+        "statement": "Nokia already offered converged devices with camera, music and internet-related features.",
+        "source_url": "https://www.nokia.com/system/files/files/form20-f-08-pdf.pdf",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "kind": "fact",
+        "statement": "Nokia announced its planned Microsoft partnership and Windows Phone strategy in February 2011.",
+        "source_url": "https://www.nokia.com/system/files/files/04-11022011-nokia-outlines-new-strategy-introduces-new-leadership-operational-structure-pdf.pdf",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "kind": "fact",
+        "statement": "Microsoft announced the devices-and-services and patent-licensing deal at a combined EUR 5.44bn on 3 September 2013.",
+        "source_url": "https://news.microsoft.com/source/2013/09/03/microsoft-to-acquire-nokias-devices-services-business-license-nokias-patents-and-mapping-services",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "kind": "fact",
+        "statement": "The devices-and-services sale closed 25 April 2014; adjusted consideration could differ from the announced amount.",
+        "source_url": "https://www.nokia.com/newsroom/nokia-completes-sale-of-substantially-all-of-its-devices--services-business-to-microsoft/",
+        "checked_on": "2026-12-25"
+      },
+      {
+        "kind": "analysis",
+        "statement": "A changing basis of competition toward software and services is an analytical interpretation, not a proven single-cause explanation."
+      }
+    ]
+  },
+  "assets": [
+    {
+      "role": "script",
+      "path": "script.md",
+      "origin": "original_generated",
+      "evidence": "Original project-specific draft authored for this campaign; retain revision and owner review.",
+      "contains_third_party_clips": false
+    },
+    {
+      "role": "storyboard",
+      "path": "storyboard.md",
+      "origin": "original_generated",
+      "evidence": "Original project-specific draft authored for this campaign; retain revision and owner review.",
+      "contains_third_party_clips": false
+    }
+  ],
+  "review": {},
+  "approval": null
+}

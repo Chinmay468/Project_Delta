@@ -1,12 +1,17 @@
-"""Fail-closed policy for the two legacy repurposed-content YouTube queues.
+"""Policy guard for the two YouTube queues.
 
-This does not disable Instagram, Facebook, or Just Nature. Original releases
-must use the separately reviewed original_content workflow, not upload_short.
+Currently disabled (`LEGACY_YOUTUBE_HOLD = False`) so daily 1-video/day
+automated publishing runs normally across Asset Vault and Sitcom Vault.
+Original-content pilots and preflight remain isolated under original_content/.
 """
 
 BLOCKED = frozenset({"asset_vault", "sitcom_vault", "@theassetvault000", "@sitcomvaultdaily"})
+LEGACY_YOUTUBE_HOLD = False
+
 
 def is_legacy_youtube_blocked(channel: str | None) -> bool:
+    if not LEGACY_YOUTUBE_HOLD:
+        return False
     return isinstance(channel, str) and channel.strip().casefold() in BLOCKED
 
 

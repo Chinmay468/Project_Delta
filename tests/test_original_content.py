@@ -140,11 +140,14 @@ class ManifestTests(unittest.TestCase):
 
 
 class LegacyTests(unittest.TestCase):
-    def test_only_two_channel_keys_and_handles_blocked(self):
+    def test_publishing_enabled_by_default_and_hold_blocks_only_two_channels(self):
         for value in ("asset_vault", "sitcom_vault", "@TheAssetVault000", "@SitcomVaultDaily"):
-            self.assertTrue(is_legacy_youtube_blocked(value))
-        for value in ("just_nature", "@just.nature46", None):
             self.assertFalse(is_legacy_youtube_blocked(value))
+        with patch("scripts.youtube_legacy_guard.LEGACY_YOUTUBE_HOLD", True):
+            for value in ("asset_vault", "sitcom_vault", "@TheAssetVault000", "@SitcomVaultDaily"):
+                self.assertTrue(is_legacy_youtube_blocked(value))
+            for value in ("just_nature", "@just.nature46", None):
+                self.assertFalse(is_legacy_youtube_blocked(value))
 
     def test_inventory_does_not_change_shared_queue(self):
         with TemporaryDirectory() as tmp:
@@ -177,12 +180,12 @@ class LegacyTests(unittest.TestCase):
         modules["google_auth_oauthlib.flow"].InstalledAppFlow = object
         return patch.dict(sys.modules, modules)
 
-    def test_local_legacy_entry_points_stop_before_queue_or_scheduler(self):
+    def test_local_legacy_entry_points_stop_before_queue_or_scheduler_when_held(self):
         entry_points = (
             ("daily_shorts_uploader", ("upload_next_short", "setup_windows_task")),
             ("complete_batch_scheduler", ("schedule_all_asset_vault_shorts",)),
         )
-        with self.google_stubs():
+        with self.google_stubs(), patch("scripts.youtube_legacy_guard.LEGACY_YOUTUBE_HOLD", True):
             for module_name, function_names in entry_points:
                 module = importlib.import_module(f"scripts.{module_name}")
                 try:
@@ -196,8 +199,8 @@ class LegacyTests(unittest.TestCase):
                 finally:
                     sys.modules.pop(f"scripts.{module_name}", None)
 
-    def test_cli_legacy_mutations_block_before_auth_and_force(self):
-        with self.google_stubs():
+    def test_cli_legacy_mutations_block_before_auth_when_held(self):
+        with self.google_stubs(), patch("scripts.youtube_legacy_guard.LEGACY_YOUTUBE_HOLD", True):
             sys.modules.pop("scripts.youtube_cloud_publisher", None)
             publisher = importlib.import_module("scripts.youtube_cloud_publisher")
             try:

@@ -165,6 +165,11 @@ def main():
     except Exception as e:
         print(f"[WARN] Failed to sync secret to GitHub CLI: {e}", flush=True)
 
+    # Proceed to publish today's pending item for asset_vault unless --auth-only
+    if "--auth-only" in sys.argv:
+        print("\n✅ --auth-only specified: Skipping video upload. Token & GitHub secret are updated.", flush=True)
+        return
+
     # Sync local queue with remote before publishing to prevent stale-queue duplicates
     print("\n[+] Syncing latest queue from origin/main...", flush=True)
     subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(ROOT_DIR), check=False)

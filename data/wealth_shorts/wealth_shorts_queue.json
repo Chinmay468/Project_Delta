@@ -2569,10 +2569,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_79_What_Real_Millionaires_Actually_Spe_RD4X17sCXXI.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_79_What_Real_Millionaires_Actually_Spe_RD4X17sCXXI.jpg",
       "duration": 23.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-12-13T13:39:31"
+      "created_at": "2026-12-13T13:39:31",
+      "youtube_id": "RGKtDB0Rnbo",
+      "youtube_url": "https://www.youtube.com/shorts/RGKtDB0Rnbo",
+      "published_at": "2026-12-29T20:38:20.934528+05:30"
     },
     {
       "index": 80,
@@ -3072,6 +3075,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 28,
-  "pending_items": 16,
-  "posted_items": 68
+  "pending_items": 15,
+  "posted_items": 69
 }

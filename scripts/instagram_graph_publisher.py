@@ -18,6 +18,7 @@ import json
 import time
 import argparse
 import subprocess
+import urllib.parse
 from pathlib import Path
 from datetime import datetime
 
@@ -259,7 +260,38 @@ def download_from_mega(mega_folder: str, filename: str, download_dir: Path, item
     raise FileNotFoundError(f"Could not find video file for item: {clean_name or filename}")
 
 
-def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, caption: str, dry_run: bool = False) -> dict:
+def resolve_public_release_url(video_path: Path, item: dict = None) -> str | None:
+    """Finds a public GitHub Release download URL for Meta's async video_url fallback."""
+    candidates = [video_path.name]
+    if item:
+        for key in ("file_name", "filename"):
+            if item.get(key):
+                candidates.append(Path(str(item[key]).replace("\\", "/")).name)
+    seen = set()
+    for name in candidates:
+        for variant in (name, name.replace(" ", ".")):
+            if variant in seen:
+                continue
+            seen.add(variant)
+            for tag in ("sitcom-vault-batch5", "sitcom-vault-batch4"):
+                url = f"https://github.com/Chinmay468/Project_Delta/releases/download/{tag}/{urllib.parse.quote(variant)}"
+                try:
+                    resp = requests.head(url, allow_redirects=True, timeout=10)
+                    if resp.status_code == 200:
+                        return url
+                except Exception:
+                    pass
+    return None
+
+
+def publish_reel_via_graph_api(
+    ig_user_id: str,
+    token: str,
+    video_path: Path,
+    caption: str,
+    dry_run: bool = False,
+    public_video_url: str | None = None,
+) -> dict:
     """
     Publishes a vertical Reel to Instagram via Meta's Official Resumable Graph API.
     Flow:
@@ -294,9 +326,9 @@ def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, ca
     upload_resp = None
     last_err = None
 
-    for attempt in range(1, 4):
+    for attempt in range(1, 3):
         try:
-            log(f"[GRAPH API] Phase 1 (Attempt {attempt}/3): Requesting upload session from Meta Reels API...")
+            log(f"[GRAPH API] Phase 1 (Attempt {attempt}/2): Requesting upload session from Meta Reels API...")
             init_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{ig_user_id}/media"
             init_payload = {
                 "media_type": "REELS",
@@ -317,7 +349,7 @@ def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, ca
             upload_uri = init_data.get("uri") or f"https://rupload.facebook.com/ig-api-upload/{GRAPH_API_VERSION}/{container_id}"
             log(f"[GRAPH API] Container created! Container ID: {container_id}")
 
-            log(f"[GRAPH API] Phase 2 (Attempt {attempt}/3): Uploading {file_size / (1024*1024):.2f} MB binary payload to {upload_uri}...")
+            log(f"[GRAPH API] Phase 2 (Attempt {attempt}/2): Uploading {file_size / (1024*1024):.2f} MB binary payload to {upload_uri}...")
             upload_headers = {
                 "Authorization": f"OAuth {token}",
                 "offset": "0",
@@ -337,11 +369,32 @@ def publish_reel_via_graph_api(ig_user_id: str, token: str, video_path: Path, ca
             log(f"[WARN] Upload attempt {attempt} exception: {net_err}")
             upload_resp = None
 
-        if attempt < 3:
+        if attempt < 2:
             time.sleep(5 * attempt)
 
     if upload_resp is None or upload_resp.status_code not in (200, 201):
-        raise RuntimeError(last_err or "Binary transfer failed: No response received")
+        if public_video_url:
+            log(f"[GRAPH API] Resumable upload timed out; falling back to async video_url pull: {public_video_url}")
+            init_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{ig_user_id}/media"
+            init_resp = requests.post(
+                init_url,
+                data={
+                    "media_type": "REELS",
+                    "video_url": public_video_url,
+                    "caption": caption,
+                    "share_to_feed": "true",
+                    "access_token": token,
+                },
+                timeout=30,
+            )
+            init_data = init_resp.json()
+            if init_resp.status_code != 200 or "id" not in init_data:
+                err = init_data.get("error", {}).get("message", init_resp.text)
+                raise RuntimeError(f"{last_err} | video_url fallback failed ({init_resp.status_code}): {err}")
+            container_id = init_data["id"]
+            log(f"[GRAPH API] Async video_url container created! Container ID: {container_id}")
+        else:
+            raise RuntimeError(last_err or "Binary transfer failed: No response received")
 
     log("[GRAPH API] Binary upload accepted by Meta servers! Transcoding in progress...")
 
@@ -519,12 +572,14 @@ def main():
         caption = target_item.get("caption") or target_item.get("title", "")
 
         # Publish Reel
+        public_video_url = resolve_public_release_url(video_path, item=target_item)
         pub_result = publish_reel_via_graph_api(
             ig_user_id=resolved_ig_id,
             token=token,
             video_path=video_path,
             caption=caption,
-            dry_run=args.dry_run
+            dry_run=args.dry_run,
+            public_video_url=public_video_url,
         )
 
         if not args.dry_run:

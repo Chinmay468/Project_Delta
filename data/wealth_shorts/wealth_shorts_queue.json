@@ -2641,10 +2641,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_81_Is_Buying_Gold_at_Costco_Actually_W_rRsluEFr7pg.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_81_Is_Buying_Gold_at_Costco_Actually_W_rRsluEFr7pg.jpg",
       "duration": 23.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-12-13T13:39:51"
+      "created_at": "2026-12-13T13:39:51",
+      "youtube_id": "D_00bOUUZww",
+      "youtube_url": "https://www.youtube.com/shorts/D_00bOUUZww",
+      "published_at": "2026-12-31T20:10:09.079628+05:30"
     },
     {
       "index": 82,
@@ -3078,6 +3081,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 28,
-  "pending_items": 14,
-  "posted_items": 70
+  "pending_items": 13,
+  "posted_items": 71
 }

@@ -52,8 +52,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p media_downloads
-          gh release download sitcom-vault-batch4 --dir media_downloads --pattern "*.mp4" --clobber || true
-          gh release download sitcom-vault-batch5 --dir media_downloads --pattern "*.mp4" --clobber || true
+          gh release download sitcom-vault-batch4 --dir media_downloads --pattern "*.mp4" --pattern "*.jpg" --clobber || true
+          gh release download sitcom-vault-batch5 --dir media_downloads --pattern "*.mp4" --pattern "*.jpg" --clobber || true
 
       - name: Publish Next Sitcom Vault Short
         env:

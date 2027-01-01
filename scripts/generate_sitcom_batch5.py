@@ -229,60 +229,17 @@ EPISODES_METADATA = [
 ]
 
 
-def create_overlay_png(hook_text: str, out_png: Path) -> Path:
-    w, h = 720, 1280
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-
-    # Top hook pill in upper blur region (y=74..178)
-    draw.rounded_rectangle(
-        [36, 74, 684, 178],
-        radius=22,
-        fill=(15, 15, 20, 215),
-        outline=(255, 204, 0, 230),
-        width=3,
-    )
-    font = ImageFont.truetype(FONT_PATH, 30)
-    lines = textwrap.wrap(hook_text, width=30)[:2]
-    y_text = 126 - (len(lines) * 36) // 2
-    for line in lines:
-        bbox = draw.textbbox((0, 0), line, font=font)
-        tw = bbox[2] - bbox[0]
-        draw.text(((w - tw) // 2, y_text), line, font=font, fill=(255, 255, 255, 255))
-        y_text += 38
-
-    # Subtle channel handle pill right below main sharp video frame
-    font_sm = ImageFont.truetype(FONT_PATH, 20)
-    badge = "@SitcomVaultDaily"
-    bb = draw.textbbox((0, 0), badge, font=font_sm)
-    bw = bb[2] - bb[0]
-    draw.rounded_rectangle(
-        [(w - bw) // 2 - 16, 1088, (w + bw) // 2 + 16, 1122],
-        radius=14,
-        fill=(15, 15, 20, 185),
-    )
-    draw.text(((w - bw) // 2, 1094), badge, font=font_sm, fill=(255, 215, 64, 240))
-
-    out_png.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out_png)
-    return out_png
-
-
-def render_clip(task: dict) -> tuple[str, float]:
+def render_clip(task: dict, overwrite: bool = False) -> tuple[str, float]:
     src: Path = task["src"]
     dst: Path = task["dst"]
-    ov: Path = task["ov"]
 
-    if dst.exists() and dst.stat().st_size > 100_000:
+    if not overwrite and dst.exists() and dst.stat().st_size > 100_000:
         return dst.name, round(dst.stat().st_size / 1048576, 2)
 
-    create_overlay_png(task["hook"], ov)
     cmd = [
         "ffmpeg", "-y",
         "-i", str(src),
-        "-i", str(ov),
-        "-filter_complex", "[0:v][1:v]overlay=0:0[v]",
-        "-map", "[v]", "-map", "0:a:0",
+        "-map", "0:v:0", "-map", "0:a:0?",
         "-c:v", "libx264", "-preset", "fast",
         "-crf", "27", "-maxrate", "950k", "-bufsize", "1900k",
         "-r", "30", "-g", "60", "-pix_fmt", "yuv420p",

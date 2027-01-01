@@ -13,6 +13,7 @@ Features:
 """
 
 import os
+import re
 import sys
 import json
 import time
@@ -260,16 +261,18 @@ def download_from_mega(mega_folder: str, filename: str, download_dir: Path, item
     raise FileNotFoundError(f"Could not find video file for item: {clean_name or filename}")
 
 
-def resolve_public_release_url(video_path: Path, item: dict = None) -> str | None:
-    """Finds a public GitHub Release download URL for Meta's async video_url fallback."""
+def resolve_public_release_url(video_path: Path, item: dict = None, ext: str = None) -> str | None:
+    """Finds a public GitHub Release download URL for Meta's async video_url or cover_url."""
     candidates = [video_path.name]
     if item:
         for key in ("file_name", "filename"):
             if item.get(key):
                 candidates.append(Path(str(item[key]).replace("\\", "/")).name)
     seen = set()
-    for name in candidates:
-        for variant in (name, name.replace(" ", ".")):
+    for raw_name in candidates:
+        name = str(Path(raw_name).with_suffix(ext)) if ext else raw_name
+        gh_norm = re.sub(r"[, ]+", ".", name)
+        for variant in (name, name.replace(" ", "."), gh_norm):
             if variant in seen:
                 continue
             seen.add(variant)
@@ -291,6 +294,7 @@ def publish_reel_via_graph_api(
     caption: str,
     dry_run: bool = False,
     public_video_url: str | None = None,
+    public_cover_url: str | None = None,
 ) -> dict:
     """
     Publishes a vertical Reel to Instagram via Meta's Official Resumable Graph API.
@@ -337,6 +341,8 @@ def publish_reel_via_graph_api(
                 "share_to_feed": "true",
                 "access_token": token
             }
+            if public_cover_url:
+                init_payload["cover_url"] = public_cover_url
 
             init_resp = requests.post(init_url, data=init_payload, timeout=30)
             init_data = init_resp.json()
@@ -376,15 +382,18 @@ def publish_reel_via_graph_api(
         if public_video_url:
             log(f"[GRAPH API] Resumable upload timed out; falling back to async video_url pull: {public_video_url}")
             init_url = f"https://graph.facebook.com/{GRAPH_API_VERSION}/{ig_user_id}/media"
+            fallback_payload = {
+                "media_type": "REELS",
+                "video_url": public_video_url,
+                "caption": caption,
+                "share_to_feed": "true",
+                "access_token": token,
+            }
+            if public_cover_url:
+                fallback_payload["cover_url"] = public_cover_url
             init_resp = requests.post(
                 init_url,
-                data={
-                    "media_type": "REELS",
-                    "video_url": public_video_url,
-                    "caption": caption,
-                    "share_to_feed": "true",
-                    "access_token": token,
-                },
+                data=fallback_payload,
                 timeout=30,
             )
             init_data = init_resp.json()
@@ -573,6 +582,9 @@ def main():
 
         # Publish Reel
         public_video_url = resolve_public_release_url(video_path, item=target_item)
+        public_cover_url = resolve_public_release_url(video_path, item=target_item, ext=".jpg")
+        if public_cover_url:
+            log(f"[THUMBNAIL] Using custom Instagram cover URL: {public_cover_url}")
         pub_result = publish_reel_via_graph_api(
             ig_user_id=resolved_ig_id,
             token=token,
@@ -580,6 +592,7 @@ def main():
             caption=caption,
             dry_run=args.dry_run,
             public_video_url=public_video_url,
+            public_cover_url=public_cover_url,
         )
 
         if not args.dry_run:

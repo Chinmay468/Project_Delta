@@ -347,7 +347,38 @@ def clean_youtube_metadata(item, cfg):
 
     return cleaned_title[:100], clean_desc, tags
 
-def upload_short(youtube, video_path, item, cfg, dry_run=False):
+def find_thumbnail(video_path: Path, item: dict, temp_dir: Path, cfg: dict) -> Path | None:
+    """Locates pre-rendered custom .jpg thumbnail or generates one on the fly."""
+    candidates = []
+    if item.get("thumbnail_path"):
+        candidates.append(Path(item["thumbnail_path"]))
+    candidates.append(video_path.with_suffix(".jpg"))
+
+    for cand in candidates:
+        if cand.exists() and cand.stat().st_size > 1000:
+            return cand
+
+    # Check temp_dir / media_downloads (handles GitHub Release dot-normalization)
+    for stem_variant in (video_path.stem, video_path.stem.replace(" ", "."), video_path.stem.replace(".", " ")):
+        target_name = f"{stem_variant}.jpg"
+        matched = [p for p in temp_dir.rglob("*.jpg") if p.is_file() and p.name == target_name and p.stat().st_size > 1000]
+        if matched:
+            return matched[0]
+
+    # Fallback: generate crisp custom thumbnail on the fly if pillow/cv2 available
+    try:
+        sys.path.append(str(ROOT / "scripts"))
+        from thumbnail_generator import create_thumbnail
+        channel_key = "asset_vault" if "asset" in cfg["name"].lower() else "sitcom_vault"
+        headline = item.get("youtube_title") or item.get("hook_text") or item.get("title", "")
+        out_jpg = temp_dir / f"{video_path.stem}.jpg"
+        return create_thumbnail(video_path, headline, channel_key=channel_key, out_path=out_jpg)
+    except Exception as e:
+        log(f"[THUMBNAIL] On-the-fly generation skipped: {e}")
+    return None
+
+
+def upload_short(youtube, video_path, item, cfg, dry_run=False, thumb_path=None):
     require_legacy_youtube_allowed(cfg.get("handle"))
     title, description, tags = clean_youtube_metadata(item, cfg)
     log(f"Preparing upload for YouTube:")
@@ -384,6 +415,17 @@ def upload_short(youtube, video_path, item, cfg, dry_run=False):
 
     vid_id = response["id"]
     log(f"[SUCCESS] Uploaded to YouTube! Video ID: {vid_id}")
+
+    if thumb_path and Path(thumb_path).exists():
+        try:
+            youtube.thumbnails().set(
+                videoId=vid_id,
+                media_body=MediaFileUpload(str(thumb_path), mimetype="image/jpeg")
+            ).execute()
+            log(f"[THUMBNAIL] Custom thumbnail uploaded cleanly: {Path(thumb_path).name}")
+        except Exception as t_err:
+            log(f"[THUMBNAIL] Notice: upload skipped ({t_err})")
+
     return vid_id
 
 def commit_and_push_queue(queue_file, commit_msg):
@@ -568,7 +610,8 @@ def main():
                 video_path = trimmed_file
 
         # Upload
-        vid_id = upload_short(youtube, video_path, next_item, cfg, dry_run=args.dry_run)
+        thumb_path = find_thumbnail(video_path, next_item, temp_dir, cfg)
+        vid_id = upload_short(youtube, video_path, next_item, cfg, dry_run=args.dry_run, thumb_path=thumb_path)
         yt_url = f"https://www.youtube.com/shorts/{vid_id}"
 
         if not args.dry_run:

@@ -2713,10 +2713,13 @@
       "local_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_83_3_Money_Books_Every_Billionaire_Rec_turirdvr75k.mp4",
       "thumbnail_path": "D:\\Media\\shorts\\the_asset_vault\\asset_vault_83_3_Money_Books_Every_Billionaire_Rec_turirdvr75k.jpg",
       "duration": 27.0,
-      "status": "pending",
+      "status": "posted",
       "channel": "@theassetvault000",
       "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
-      "created_at": "2026-12-13T13:40:14"
+      "created_at": "2026-12-13T13:40:14",
+      "youtube_id": "wsVrR51hQU4",
+      "youtube_url": "https://www.youtube.com/shorts/wsVrR51hQU4",
+      "published_at": "2027-01-02T19:20:30.963738+05:30"
     },
     {
       "index": 84,
@@ -3084,6 +3087,6 @@
   ],
   "mega_folder": "https://mega.nz/folder/PkJCxZiK#Hifq4nNRbUKvVWOzTnNXIQ",
   "scheduled_items": 28,
-  "pending_items": 12,
-  "posted_items": 72
+  "pending_items": 11,
+  "posted_items": 73
 }
